@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>DukaanPhoto AI — Prototype</title>
+<title>ShopPhoto AI — Prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Nastaliq+Urdu:wght@600;700&display=swap" rel="stylesheet">
@@ -175,14 +175,14 @@ footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;paddi
         <svg viewBox="0 0 48 48" fill="none"><path d="M8 17h32l-3 23a4 4 0 0 1-4 3.5H15A4 4 0 0 1 11 40L8 17Z" fill="#fff"/><path d="M17 17v-3a7 7 0 0 1 14 0v3" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="29" r="6.5" fill="#ff5a3c"/><circle cx="24" cy="29" r="3" fill="#fff"/></svg>
       </div>
       <div class="head-txt">
-        <h1>Dukaan<span>Photo</span> AI</h1>
-        <p>Photo do, bechne wali photo lo — sirf 10 second me</p>
+        <h1>Shop<span>Photo</span> AI</h1>
+        <p>Give a photo, get a selling photo in 10 seconds</p>
       </div>
       <div class="proto">PROTOTYPE</div>
     </div>
     <div class="steps" aria-hidden="true">
-      <span><b>1</b> Photo</span><span><b>2</b> Background saaf</span><span><b>3</b> Mahol</span>
-      <span><b>4</b> Size</span><span><b>5</b> Qeemat + Download</span>
+      <span><b>1</b> Photo</span><span><b>2</b> Remove Background</span><span><b>3</b> Scene</span>
+      <span><b>4</b> Size</span><span><b>5</b> Price + Download</span>
     </div>
   </div>
 </header>
@@ -195,29 +195,29 @@ footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;paddi
       <div class="stage" id="stage">
         <canvas id="cv" width="1080" height="1080" aria-label="Tayyar photo ki jhalak"></canvas>
         <div class="badge-live" id="liveBadge">LIVE PREVIEW</div>
-        <div class="busy" id="busy"><div><div class="spin"></div><span id="busyTxt">Background saaf ho raha hai…</span></div></div>
+        <div class="busy" id="busy"><div><div class="spin"></div><span id="busyTxt">Removing background…</span></div></div>
       </div>
       <div class="preview-tools">
-        <div class="seg" role="group" aria-label="Pehle ya baad">
-          <button id="btnBefore" type="button">Pehle</button>
-          <button id="btnAfter" type="button" class="on">Baad me</button>
+        <div class="seg" role="group" aria-label="Before ya baad">
+          <button id="btnBefore" type="button">Before</button>
+          <button id="btnAfter" type="button" class="on">After</button>
         </div>
-        <span class="drag-note">Product ko ungli se ghaseet kar jagah badlo</span>
+        <span class="drag-note">Drag the product to move it</span>
       </div>
-      <div class="status" id="status">Demo product tayyar hai. Apni photo lagao ya demo par hi mahol badal kar dekho.</div>
+      <div class="status" id="status">Demo product is ready. Add your own photo or try the scenes on the demo.</div>
     </div>
   </section>
 
   <!-- controls -->
   <section class="controls">
     <div class="card">
-      <h2><span class="num">1</span> Photo chuno</h2>
-      <p class="hint">Apne product ki photo camera se lo ya gallery se chuno. Photo tumhare phone se bahar nahi jati, sab kaam yahin hota hai.</p>
+      <h2><span class="num">1</span> Choose Photo</h2>
+      <p class="hint">Take a product photo or choose one from your gallery. Your photo never leaves your phone.</p>
       <div style="height:12px"></div>
-      <button class="big-btn btn-coral" id="btnCamera" type="button" style="min-height:68px;font-size:19px">📷 &nbsp;Camera Se Photo Lo</button>
+      <button class="big-btn btn-coral" id="btnCamera" type="button" style="min-height:68px;font-size:19px">📷 &nbsp;Take Photo with Camera</button>
       <div style="height:10px"></div>
-      <button class="big-btn btn-green" id="btnGallery" type="button" style="min-height:68px;font-size:19px">🖼️ &nbsp;Gallery Se Photo Chuno</button>
-      <p class="hint" style="text-align:center">Camera dabane par phone ijazat poochhe ga — <b>Allow</b> dabana hai, phir camera yahin isi page par khul jayega.</p>
+      <button class="big-btn btn-green" id="btnGallery" type="button" style="min-height:68px;font-size:19px">🖼️ &nbsp;Choose from Gallery</button>
+      <p class="hint" style="text-align:center">When you tap Camera, your phone will ask for permission — <b>Allow</b> tap it and the camera opens right here on this page.</p>
       <input type="file" id="fileCamera" accept="image/*" capture="environment" hidden>
       <input type="file" id="fileGallery" accept="image/*" hidden>
       <div class="btn-row">
@@ -227,124 +227,124 @@ footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;paddi
     </div>
 
     <div class="card">
-      <h2><span class="num">2</span> Background saaf karo</h2>
-      <p class="hint">AI product ko pehchan kar peeche ki deewar aur cheezen hatayega, product pura rakhega. Pehli dafa AI phone me utrega, thoda time lagega, phir tez chalega.</p>
+      <h2><span class="num">2</span> Remove Background</h2>
+      <p class="hint">AI recognises your product and removes everything behind it, keeping the product whole. First time the AI downloads to your phone, then it runs fast.</p>
       <div style="height:12px"></div>
-      <button class="big-btn btn-green" id="btnRemove" type="button">✨ &nbsp;Background Saaf Karo</button>
-      <div class="range-lab"><span>Safai ki taqat</span><span id="tolVal">45</span></div>
-      <input type="range" id="tol" min="15" max="95" value="45" aria-label="Safai ki taqat">
-      <button class="big-btn btn-ghost" id="btnUndo" type="button" style="min-height:50px;font-size:15px">Wapas asal photo lao</button>
+      <button class="big-btn btn-green" id="btnRemove" type="button">✨ &nbsp;Remove Background</button>
+      <div class="range-lab"><span>Cleaning strength</span><span id="tolVal">45</span></div>
+      <input type="range" id="tol" min="15" max="95" value="45" aria-label="Cleaning strength">
+      <button class="big-btn btn-ghost" id="btnUndo" type="button" style="min-height:50px;font-size:15px">Bring back original photo</button>
     </div>
 
     <div class="card">
-      <h2><span class="num">3</span> Mahol chuno</h2>
+      <h2><span class="num">3</span> Choose Scene</h2>
       <div class="tiles env" id="envTiles">
-        <button class="tile on" type="button" data-env="studio"><span class="sw sw-studio"></span>Safed Studio<small>Listing ke liye</small></button>
-        <button class="tile" type="button" data-env="dukaan"><span class="sw sw-dukaan"></span>Dukaan<small>Shelf wala</small></button>
-        <button class="tile" type="button" data-env="kitchen"><span class="sw sw-kitchen"></span>Kitchen<small>Ghar jaisa</small></button>
-        <button class="tile" type="button" data-env="nature"><span class="sw sw-nature"></span>Nature<small>Bahar wala</small></button>
-        <button class="tile" type="button" data-env="eid"><span class="sw sw-eid"></span>Eid Special<small>Sale ke liye</small></button>
+        <button class="tile on" type="button" data-env="studio"><span class="sw sw-studio"></span>White Studio<small>For listings</small></button>
+        <button class="tile" type="button" data-env="dukaan"><span class="sw sw-dukaan"></span>Shop<small>Shelf scene</small></button>
+        <button class="tile" type="button" data-env="kitchen"><span class="sw sw-kitchen"></span>Kitchen<small>Home style</small></button>
+        <button class="tile" type="button" data-env="nature"><span class="sw sw-nature"></span>Nature<small>Outdoor</small></button>
+        <button class="tile" type="button" data-env="eid"><span class="sw sw-eid"></span>Eid Special<small>For sales</small></button>
       </div>
     </div>
 
     <div class="card">
-      <h2><span class="num">4</span> Size chuno</h2>
+      <h2><span class="num">4</span> Choose Size</h2>
       <div class="tiles" id="sizeTiles">
         <button class="tile on" type="button" data-size="square"><span class="shape shape-sq"></span>Square<small>WhatsApp · Instagram</small></button>
-        <button class="tile" type="button" data-size="story"><span class="shape shape-tall"></span>Lamba<small>TikTok · Reels · Status</small></button>
-        <button class="tile" type="button" data-size="wide"><span class="shape shape-wide"></span>Chaura<small>Facebook post</small></button>
+        <button class="tile" type="button" data-size="story"><span class="shape shape-tall"></span>Tall<small>TikTok · Reels · Status</small></button>
+        <button class="tile" type="button" data-size="wide"><span class="shape shape-wide"></span>Wide<small>Facebook post</small></button>
       </div>
-      <div class="range-lab"><span>Product ka size</span><span id="scaleVal">100%</span></div>
-      <input type="range" id="scale" min="55" max="140" value="100" aria-label="Product ka size">
-      <div class="range-lab"><span>Roshni (brightness)</span><span id="briVal">100%</span></div>
+      <div class="range-lab"><span>Product size</span><span id="scaleVal">100%</span></div>
+      <input type="range" id="scale" min="55" max="140" value="100" aria-label="Product size">
+      <div class="range-lab"><span>Brightness</span><span id="briVal">100%</span></div>
       <input type="range" id="bri" min="70" max="140" value="100" aria-label="Roshni">
     </div>
 
     <div class="card">
-      <h2><span class="num">5</span> Naam aur qeemat likho</h2>
-      <label class="fl" for="pName">Product ka naam</label>
-      <input type="text" id="pName" value="Steel Mug — Garam Thanda" maxlength="42">
-      <label class="fl" for="pPrice">Qeemat</label>
+      <h2><span class="num">5</span> Name and Price</h2>
+      <label class="fl" for="pName">Product name</label>
+      <input type="text" id="pName" value="Steel Mug — Hot and Cold" maxlength="42">
+      <label class="fl" for="pPrice">Price</label>
       <input type="text" id="pPrice" value="Rs 1,499" maxlength="18">
-      <label class="fl" for="pShop">Dukaan ka naam</label>
-      <input type="text" id="pShop" value="Meri Dukaan" maxlength="34">
+      <label class="fl" for="pShop">Shop ka naam</label>
+      <input type="text" id="pShop" value="Meri Shop" maxlength="34">
       <div style="height:14px"></div>
-      <button class="big-btn btn-ghost" id="btnShare" type="button">💬 &nbsp;WhatsApp / Share Karo</button>
+      <button class="big-btn btn-ghost" id="btnShare" type="button">💬 &nbsp;Share on WhatsApp</button>
     </div>
 
     <div class="card">
-      <h2><span class="num">6</span> Poster template</h2>
-      <p class="hint">Sample poster jaisa: upar bada headline, qeemat ka sitara badge, feature badge, neeche dukaan ka naam. Headline asal Urdu script me likho, dayen se bayen khoobsurat Urdu font me aayega. Auto Mahol product pehchan kar style khud choose karega, tum badal bhi sakte ho. Dukaan ka naam ek dafa likho, save ho jayega.</p>
+      <h2><span class="num">6</span> Poster Template</h2>
+      <p class="hint">Sample poster jaisa: upar bada headline, qeemat ka sitara badge, feature badge, neeche dukaan ka naam. Headline asal Urdu script me likho, dayen se bayen khoobsurat Urdu font me aayega. Auto Mahol product pehchan kar style khud choose karega, tum badal bhi sakte ho. Shop ka naam ek dafa likho, save ho jayega.</p>
       <div style="height:12px"></div>
-      <label class="fl" for="pHead">Bada headline</label>
+      <label class="fl" for="pHead">Big headline</label>
       <input type="text" id="pHead" dir="auto" value="درد بخار کا حل!" maxlength="34">
-      <label class="fl" for="pFeat">Feature badge (comma se alag, 4 tak)</label>
+      <label class="fl" for="pFeat">Feature badges (comma separated, up to 4)</label>
       <input type="text" id="pFeat" dir="auto" value="3.1A Fast, Mazboot Body, HD Quality" maxlength="70">
       <div class="tiles" id="posterTiles" style="margin-top:12px">
-        <button class="tile on" type="button" data-pstyle="rang">Rang Biranga<small>Bachon ki cheez</small></button>
-        <button class="tile" type="button" data-pstyle="kaala">Kaala Sunehra<small>Charger · Handsfree</small></button>
-        <button class="tile" type="button" data-pstyle="safed">Safed Saaf<small>Har product</small></button>
-        <button class="tile" type="button" data-pstyle="premium">Premium Neela<small>TV · Remote · English</small></button>
+        <button class="tile on" type="button" data-pstyle="rang">Colourful<small>Kids items</small></button>
+        <button class="tile" type="button" data-pstyle="kaala">Black Gold<small>Charger · Handsfree</small></button>
+        <button class="tile" type="button" data-pstyle="safed">Clean White<small>Every product</small></button>
+        <button class="tile" type="button" data-pstyle="premium">Premium Blue<small>TV · Remote</small></button>
       </div>
       <div style="height:12px"></div>
-      <button class="big-btn btn-coral" id="btnPoster" type="button">🎨 &nbsp;Poster Banao</button>
+      <button class="big-btn btn-coral" id="btnPoster" type="button">🎨 &nbsp;Make Poster</button>
     </div>
 
     <div class="card" id="videoCard">
       <h2><span class="num">▶</span> 10 second video</h2>
-      <p class="hint">Photo se chhoti si video banegi: product aayega, qeemat chamkegi, dukaan ka naam aayega. TikTok aur Status ke liye tayyar.</p>
+      <p class="hint">A short video from your photo: product appears, price shines, shop name shows. Ready for TikTok and Status.</p>
       <div style="height:12px"></div>
-      <button class="big-btn btn-coral" id="btnVideo" type="button">🎬 &nbsp;10 Second Video Banao</button>
+      <button class="big-btn btn-coral" id="btnVideo" type="button">🎬 &nbsp;Make 10 Second Video</button>
       <div class="progress" id="vProg"><i></i></div>
       <div class="video-box" id="videoBox">
         <video id="vPreview" controls playsinline loop></video>
         <div style="height:10px"></div>
-        <a id="vDownload" class="big-btn btn-green" style="text-decoration:none" download="dukaanphoto-video.webm">⬇ &nbsp;Video Download Karo</a>
+        <a id="vDownload" class="big-btn btn-green" style="text-decoration:none" download="dukaanphoto-video.webm">⬇ &nbsp;Download Video</a>
       </div>
     </div>
 
     <div class="card">
-      <h2>Saaf baat: kya asal hai, kya demo</h2>
+      <h2>Honest note: what is real, what is demo</h2>
       <div style="height:12px"></div>
       <div class="honest">
         <div class="real">
-          <h3>✓ Ye sab asal chal raha hai</h3>
+          <h3>✓ This all really works</h3>
           <ul>
-            <li>Apni photo lagana, background saaf karna</li>
-            <li>5 mahol, 3 size, qeemat aur naam</li>
-            <li>HD photo download aur share</li>
-            <li>10 second video banana aur download</li>
-            <li>Sab kaam phone ke andar, server kharcha zero</li>
+            <li>Your photo, AI background removal</li>
+            <li>5 scenes, 3 sizes, price and name</li>
+            <li>HD photo download and share</li>
+            <li>10 second video, made and downloadable</li>
+            <li>Everything runs on the phone, zero server cost</li>
           </ul>
         </div>
         <div class="demo">
-          <h3>◐ Prototype ki had</h3>
+          <h3>◐ Prototype limits</h3>
           <ul>
-            <li>Background safai asal AI se hai, pehli dafa AI phone me utarta hai is liye thoda time lagta hai</li>
-            <li>Asal app me yehi AI phone ke andar pehle se hoga, download ka wait nahi hoga</li>
-            <li>Demo mug aur perfume drawing hain, asal photo tumhari apni hogi</li>
-            <li>Premium AI mahol (asal jaisi jagah banana) monthly plan me aayega</li>
+            <li>Background removal is real AI; first time it downloads to the phone so it takes a little longer</li>
+            <li>In the real app this AI will already be inside, no download wait</li>
+            <li>Demo mug and perfume are drawings; your photo will be real</li>
+            <li>Premium AI scenes come with the monthly plan</li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 </main>
-<footer>DukaanPhoto AI — chhote seller ke liye, bare button, asaan zuban.<br>Product ko chhoona nahi, rang aur shape waisa hi, sirf aas paas saaf.</footer>
+<footer>ShopPhoto AI — chhote seller ke liye, bare button, asaan zuban.<br>The product is never touched: same colour, same shape, only the surroundings are cleaned.</footer>
 </div>
 
 <div class="cam-overlay" id="camOverlay" hidden role="dialog" aria-modal="true" aria-label="Camera">
   <video id="camVideo" autoplay playsinline muted></video>
   <div class="cam-top">
-    <div class="cam-note" id="camNote">Camera ki ijazat do — phone poochhe to <b>Allow</b> dabao.</div>
-    <button class="cam-close" id="camClose" type="button">✕ Band Karo</button>
+    <div class="cam-note" id="camNote">Allow camera permission — when your phone asks, tap <b>Allow</b> dabao.</div>
+    <button class="cam-close" id="camClose" type="button">✕ Close</button>
   </div>
   <div class="cam-msg" id="camMsg" hidden>
     <p id="camMsgTxt"></p>
     <button class="big-btn btn-coral" id="camFallback" type="button">📷 &nbsp;Doosra Tareeqa — Camera / Gallery Kholo</button>
   </div>
   <div class="cam-bottom">
-    <button class="cam-shutter" id="camShutter" type="button" disabled><span></span>Photo Kheencho</button>
+    <button class="cam-shutter" id="camShutter" type="button" disabled><span></span>Take Photo</button>
   </div>
 </div>
 
@@ -435,7 +435,7 @@ function sceneStudio(g,W,H){
   g.fillStyle=grad(g,0,H*.74,0,H,[[0,'#e3e9e4'],[1,'#c3cec6']]);g.fillRect(0,H*.74,W,H*.26);
   ellipse(g,W/2,H*.845,W*.30,H*.045,'rgba(255,255,255,.75)');
 }
-function sceneDukaan(g,W,H){
+function sceneShop(g,W,H){
   g.fillStyle=grad(g,0,0,0,H,[[0,'#f7e3bd'],[.7,'#eecfa0'],[1,'#e2b57e']]);g.fillRect(0,0,W,H);
   var shelfY=[.20,.40,.58];
   shelfY.forEach(function(sy,si){
@@ -562,7 +562,7 @@ function sceneEid(g,W,H,t){
   for(var j=0;j<4;j++){g.beginPath();g.moveTo(0,H*(.855+j*.04));g.lineTo(W,H*(.855+j*.04));g.stroke()}
   ellipse(g,W/2,H*.865,W*.30,H*.04,'rgba(242,179,61,.20)');
 }
-var SCENES={studio:sceneStudio,dukaan:sceneDukaan,kitchen:sceneKitchen,nature:sceneNature,eid:sceneEid};
+var SCENES={studio:sceneStudio,dukaan:sceneShop,kitchen:sceneKitchen,nature:sceneNature,eid:sceneEid};
 /* ---------------- render ---------------- */
 function fitFont(g,text,maxW,base,weight,family){
   var s=base;g.font=weight+' '+s+'px '+family;
@@ -617,7 +617,7 @@ function render(anim){
   if(state.before&&state.original){
     var o=state.original,s=Math.max(W/o.width,H/o.height);
     g.drawImage(o,(W-o.width*s)/2,(H-o.height*s)/2,o.width*s,o.height*s);
-    pill(g,W/2,H*.07,'PEHLE — asal photo',Math.round(W*.032),'rgba(7,42,31,.88)','#fff',W*.035);
+    pill(g,W/2,H*.07,'BEFORE — asal photo',Math.round(W*.032),'rgba(7,42,31,.88)','#fff',W*.035);
     return;
   }
   if(state.poster)posterScene(g,W,H);else SCENES[state.env](g,W,H,anim.t||0);
@@ -690,7 +690,7 @@ function render(anim){
   // shop name / CTA
   if(anim.ctaA>0){
     g.save();g.globalAlpha=anim.ctaA;
-    pill(g,wide?W*.24:W/2,H*(story?.925:.935),'💬  Order karne ke liye message karein',
+    pill(g,wide?W*.24:W/2,H*(story?.925:.935),'💬  Message to order',
       Math.round(W*(wide?.030:.034)),'#ff5a3c','#ffffff',W*.04);
     g.restore();
   }else if(shop&&anim.shopA>0&&!state.poster){
@@ -739,7 +739,7 @@ function render(anim){
   g.save();g.fillStyle=state.env==='eid'?'rgba(255,255,255,.55)':'rgba(16,35,28,.45)';
   g.font='700 '+Math.round(W*.020)+'px "Plus Jakarta Sans",sans-serif';
   g.textAlign='right';g.textBaseline='bottom';
-  g.fillText('DukaanPhoto AI',W-16,state.poster?H*.905:H-12);g.restore();
+  g.fillText('ShopPhoto AI',W-16,state.poster?H*.905:H-12);g.restore();
 }
 
 /* ---------------- background removal (real, on-device) ---------------- */
@@ -802,10 +802,10 @@ function removeBackground(tol){
 }
 function autoMahol(){
   var t=($('pName').value+' '+$('pHead').value).toLowerCase();
-  var style='safed',why='aam product, safed saaf style';
-  if(/dawai|medicine|mybulen|tablet|syrup|pain|fever|bukhar|dard|pharmacy|vitamin/.test(t)){style='safed';why='dawai pehchani, safed pharmacy wala style'}
-  else if(/charger|handsfree|earbud|mobile|phone|usb|cable|speaker|watch|electronic|gaming|led|bulb/.test(t)){style='premium';why='electronic pehchana, premium neela English style'}
-  else if(/bach|toy|khilona|game|puzzle|car|spinner|keychain|combs|kanghi|ainak|sunglass|kids/.test(t)){style='rang';why='bachon/rang wali cheez pehchani, rang biranga style'}
+  var style='safed',why='regular product, clean white style';
+  if(/dawai|medicine|mybulen|tablet|syrup|pain|fever|bukhar|dard|pharmacy|vitamin/.test(t)){style='safed';why='medicine recognised, clean white pharmacy style'}
+  else if(/charger|handsfree|earbud|mobile|phone|usb|cable|speaker|watch|electronic|gaming|led|bulb/.test(t)){style='premium';why='electronic recognised, premium blue style'}
+  else if(/bach|toy|khilona|game|puzzle|car|spinner|keychain|combs|kanghi|ainak|sunglass|kids/.test(t)){style='rang';why='kids/colourful item recognised, colourful style'}
   state.posterStyle=style;
   Array.prototype.forEach.call($('posterTiles').children,function(x){x.classList.toggle('on',x.dataset.pstyle===style)});
   return why;
@@ -828,11 +828,11 @@ function blobCanvas(blob){return new Promise(function(res,rej){
   im.src=url;})}
 async function runRemoval(auto){
   if(state.isDemo){
-    setStatus('<b>Demo product pehle se saaf hai.</b> Apni photo lagao, phir ye button us ka background saaf karega.');
+    setStatus('<b>Demo product is already clean.</b> Add your own photo and this button will remove its background.');
     return;
   }
   if(aiBusy)return;aiBusy=true;
-  busy(true,'AI background saaf kar raha hai… pehli dafa thoda time lagega, AI phone me utar raha hai.');
+  busy(true,'AI is removing the background… first time takes a little longer while the AI downloads.');
   try{
     if(!aiRemoveFn){
       var mod=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm');
@@ -842,15 +842,15 @@ async function runRemoval(auto){
     var blob=await canvasBlob(state.original);
     var out=await aiRemoveFn(blob,{model:'small',
       progress:function(key,current,total){
-        if(total>0)busy(true,'AI kaam kar raha hai… '+Math.round(current/total*100)+'%');}});
+        if(total>0)busy(true,'AI working… '+Math.round(current/total*100)+'%');}});
     var cut=await blobCanvas(out);
     state.product=cropTransparent(cut);
     state.bgRemoved=true;state.before=false;syncBefore();render();
     var why=autoMahol();
-    setStatus('<b>Ho gaya!</b> AI ne background saaf kar diya, product pura rakha hai. Auto Mahol: '+why+'. Poster Banao dabao, style badalna ho to tile se badal lo.');
+    setStatus('<b>Done!</b> AI removed the background and kept the product whole. Auto Scene: '+why+'. Tap Make Poster; change the style from the tiles if you like.');
   }catch(err){
     state.product=cloneCanvas(state.original);state.bgRemoved=false;render();
-    setStatus('<b>AI background saaf nahi kar saka.</b> Internet check karke dobara button dabao. Tumhari asal photo waisi ki waisi hai, kuch kata nahi.');
+    setStatus('<b>AI could not remove the background.</b> Check your internet and tap the button again. Your original photo is untouched.');
   }
   busy(false);aiBusy=false;
 }
@@ -861,8 +861,8 @@ function setDemo(kind){
   state.product=c;state.original=c;state.isDemo=true;state.bgRemoved=true;
   state.offX=0;state.offY=0;state.before=false;syncBefore();
   if(kind==='perfume'){$('pName').value='Noor Perfume — 100ml';$('pPrice').value='Rs 2,999';}
-  else{$('pName').value='Steel Mug — Garam Thanda';$('pPrice').value='Rs 1,499';}
-  setStatus('<b>Demo '+(kind==='perfume'?'perfume':'mug')+' tayyar hai.</b> Mahol badlo, size badlo, video banao — ya apni asal photo lagao.');
+  else{$('pName').value='Steel Mug — Hot and Cold';$('pPrice').value='Rs 1,499';}
+  setStatus('<b>Demo '+(kind==='perfume'?'perfume':'mug')+' is ready.</b> Change the scene and size, make a video, or add your own photo.');
   render();
 }
 $('demoMug').addEventListener('click',function(){setDemo('mug')});
@@ -872,13 +872,13 @@ function loadPhotoCanvas(c){
   state.original=c;state.product=cloneCanvas(c);state.isDemo=false;state.bgRemoved=false;
   state.offX=0;state.offY=0;state.before=false;syncBefore();render();
   busy(false);
-  setStatus('<b>Photo lag gayi.</b> Background khud saaf kar raha hoon…');
+  setStatus('<b>Photo added.</b> Removing the background automatically…');
   setTimeout(function(){runRemoval(true)},350);
 }
 function onPhotoChosen(e){
   var f=e.target.files&&e.target.files[0];if(!f)return;
   closeCamera();
-  busy(true,'Photo aa rahi hai…');
+  busy(true,'Loading photo…');
   var url=URL.createObjectURL(f),im=new Image();
   im.onload=function(){
     var max=1400,s=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));
@@ -888,7 +888,7 @@ function onPhotoChosen(e){
     loadPhotoCanvas(c);
   };
   im.onerror=function(){busy(false);
-    setStatus('<b>Ye photo nahi khuli.</b> JPG ya PNG photo try karo.');};
+    setStatus('<b>This photo did not open.</b> Try a JPG or PNG photo.');};
   im.src=url;
   e.target.value='';
 }
@@ -908,10 +908,10 @@ function closeCamera(){
 function camError(msg){
   stopCamera();camOpening=false;
   $('camShutter').disabled=true;
-  $('camNote').textContent='Camera yahan nahi khula.';
+  $('camNote').textContent='Camera did not open here.';
   $('camMsgTxt').textContent=msg;
   $('camMsg').hidden=false;
-  setStatus('<b>Camera nahi khula.</b> '+msg);
+  setStatus('<b>Camera did not open.</b> '+msg);
   /* purana capture wala fallback chalao: camera/gallery chooser khulega.
      Agar chooser na khule to overlay par wahi button bara sa maujood hai. */
   setTimeout(function(){if(!$('camOverlay').hidden)$('fileCamera').click()},900);
@@ -922,7 +922,7 @@ function openCamera(){
   $('camOverlay').hidden=false;
   $('camMsg').hidden=true;
   $('camShutter').disabled=true;
-  $('camNote').innerHTML='Camera ki ijazat do — phone poochhe to <b>Allow</b> dabao.';
+  $('camNote').innerHTML='Allow camera permission — when your phone asks, tap <b>Allow</b> dabao.';
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
     camError('Is app ke andar live camera ki sahulat nahi mili. Neeche wala doosra tareeqa dabao, wahan se phone ka camera ya gallery khul jayegi.');
     return;
@@ -937,7 +937,7 @@ function openCamera(){
       camStream=stream;
       var v=$('camVideo');v.srcObject=stream;
       var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
-      $('camNote').textContent='Product ko frame ke beech me rakho. Saada background par safai sab se achi hogi.';
+      $('camNote').textContent='Keep the product in the centre of the frame.';
       $('camShutter').disabled=false;
     }).catch(function(err){
       /* peeche wala camera na mile to jo camera hai wahi kholo */
@@ -948,7 +948,7 @@ function openCamera(){
           camStream=stream;
           var v=$('camVideo');v.srcObject=stream;
           var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
-          $('camNote').textContent='Product ko frame ke beech me rakho. Saada background par safai sab se achi hogi.';
+          $('camNote').textContent='Keep the product in the centre of the frame.';
           $('camShutter').disabled=false;
         }).catch(function(){camError('Phone ka camera nahi khula. Neeche wala doosra tareeqa dabao, wahan se camera ya gallery khul jayegi.')});
         return;
@@ -964,7 +964,7 @@ function openCamera(){
 $('btnCamera').addEventListener('click',openCamera);
 $('camClose').addEventListener('click',function(){
   closeCamera();
-  setStatus('Camera band kar diya. Dobara kholne ke liye upar wala camera button dabao.');
+  setStatus('Camera closed. Tap the camera button above to open it again.');
 });
 $('camFallback').addEventListener('click',function(){$('fileCamera').click()});
 $('camShutter').addEventListener('click',function(){
@@ -974,7 +974,7 @@ $('camShutter').addEventListener('click',function(){
   var c=mkCanvas(Math.round(v.videoWidth*s),Math.round(v.videoHeight*s));
   c.getContext('2d').drawImage(v,0,0,c.width,c.height);
   closeCamera();
-  busy(true,'Photo aa rahi hai…');
+  busy(true,'Loading photo…');
   loadPhotoCanvas(c);
 });
 document.addEventListener('keydown',function(e){
@@ -984,11 +984,11 @@ $('btnRemove').addEventListener('click',function(){runRemoval(false)});
 $('btnUndo').addEventListener('click',function(){
   if(state.original){state.product=cloneCanvas(state.original);state.bgRemoved=false;
     state.offX=0;state.offY=0;render();
-    setStatus('Asal photo wapas aa gayi. Dobara saaf karne ke liye upar wala button dabao.');}
+    setStatus('Original photo is back. Tap the button above to remove the background again.');}
 });
 $('tol').addEventListener('input',function(){
   $('tolVal').textContent=this.value;
-  setStatus('<b>Ab AI khud product pehchanta hai,</b> taqat wala slider purana tareeqa tha. Background dobara saaf karna ho to upar wala button dabao.');
+  setStatus('<b>AI recognises the product itself now.</b> To remove the background again, tap the button above.');
 });
 
 /* ---------------- choices ---------------- */
@@ -1001,12 +1001,12 @@ function tileGroup(id,attr,fn){
 }
 tileGroup('envTiles','env',function(v){state.env=v;render()});
 tileGroup('posterTiles','pstyle',function(v){state.posterStyle=v;if(state.poster)render()});
-$('btnPoster').addEventListener('click',function(){state.poster=!state.poster;if(state.poster){autoMahol();if(!$('pHead').value.trim())$('pHead').value=suggestHeadline();}this.textContent=state.poster?'🖼  Aam Photo Par Wapas':'🎨  Poster Banao';render();setStatus(state.poster?'<b>Poster tayyar hai.</b> Headline, qeemat aur feature badal kar dekho, phir HD photo download karo.':'Aam photo par wapas aa gaye.')});
+$('btnPoster').addEventListener('click',function(){state.poster=!state.poster;if(state.poster){autoMahol();if(!$('pHead').value.trim())$('pHead').value=suggestHeadline();}this.textContent=state.poster?'🖼  Back to Normal Photo':'🎨  Make Poster';render();setStatus(state.poster?'<b>Poster is ready.</b> Change the headline, price and features, then download the HD photo.':'Back to the normal photo.')});
 tileGroup('sizeTiles','size',function(v){
   state.size=v;cv.width=SIZES[v][0];cv.height=SIZES[v][1];render();
-  var msg={square:'<b>Square size:</b> WhatsApp aur Instagram ke liye best.',
-    story:'<b>Lamba size:</b> TikTok, Reels aur Status ke liye best.',
-    wide:'<b>Chaura size:</b> Facebook post ke liye best.'};
+  var msg={square:'<b>Square size:</b> best for WhatsApp and Instagram.',
+    story:'<b>Tall size:</b> TikTok, Reels aur Status ke liye best.',
+    wide:'<b>Wide size:</b> Facebook post ke liye best.'};
   setStatus(msg[v]);
 });
 $('scale').addEventListener('input',function(){
@@ -1020,10 +1020,10 @@ $('bri').addEventListener('input',function(){
 function syncBefore(){
   $('btnBefore').classList.toggle('on',state.before);
   $('btnAfter').classList.toggle('on',!state.before);
-  $('liveBadge').textContent=state.before?'PEHLE':'LIVE PREVIEW';
+  $('liveBadge').textContent=state.before?'BEFORE':'LIVE PREVIEW';
 }
 $('btnBefore').addEventListener('click',function(){
-  if(state.isDemo){setStatus('<b>Demo product ka pehle wala background hai hi nahi.</b> Apni photo lagao to pehle/baad dono dikhenge.');return}
+  if(state.isDemo){setStatus('<b>The demo product has no before photo.</b> Add your own photo to see before and after.');return}
   state.before=true;syncBefore();render();});
 $('btnAfter').addEventListener('click',function(){state.before=false;syncBefore();render()});
 
@@ -1052,7 +1052,7 @@ $('btnDownload').addEventListener('click',function(){
     var a=document.createElement('a');
     a.href=URL.createObjectURL(b);a.download=fileName('png');a.click();
     setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
-    setStatus('<b>HD photo download ho gayi</b> ('+cv.width+'×'+cv.height+'). Ab WhatsApp ya Facebook par lagao.');
+    setStatus('<b>HD photo downloaded</b> ('+cv.width+'×'+cv.height+'). Now post it on WhatsApp or Facebook.');
   },'image/png');
 });
 $('btnShare').addEventListener('click',function(){
@@ -1066,7 +1066,7 @@ $('btnShare').addEventListener('click',function(){
     }else{
       var a=document.createElement('a');
       a.href=URL.createObjectURL(b);a.download=fileName('png');a.click();
-      setStatus('<b>Share yahan nahi chala, photo download kar di hai.</b> Gallery se WhatsApp par bhej do.');
+      setStatus('<b>Share did not work here, so the photo was downloaded.</b> Send it from your gallery.');
     }
   },'image/png');
 });
@@ -1077,7 +1077,7 @@ function clamp01(t){return Math.max(0,Math.min(1,t))}
 function makeVideo(){
   if(state.recording)return;
   if(!window.MediaRecorder||!cv.captureStream){
-    setStatus('<b>Is browser me video nahi ban sakti.</b> Chrome me kholo, wahan chalegi. Photo download phir bhi chal raha hai.');
+    setStatus('<b>Video cannot be made in this browser.</b> Open it in Chrome. Photo download still works.');
     return;
   }
   state.before=false;syncBefore();
@@ -1094,7 +1094,7 @@ function makeVideo(){
     state.recording=false;
     $('vProg').classList.remove('on');
     $('btnVideo').disabled=false;$('btnVideo2').disabled=false;
-    $('btnVideo').innerHTML='🎬 &nbsp;10 Second Video Banao';
+    $('btnVideo').innerHTML='🎬 &nbsp;Make 10 Second Video';
     var type=rec.mimeType||mime||'video/webm';
     var blob=new Blob(chunks,{type:type});
     var url=URL.createObjectURL(blob);
@@ -1104,7 +1104,7 @@ function makeVideo(){
     $('videoBox').classList.add('on');
     render();
     try{$('vPreview').poster=cv.toDataURL('image/jpeg',.82)}catch(e){}
-    setStatus('<b>Video tayyar hai!</b> Neeche chalao, phir download karke TikTok ya Status par lagao.'+
+    setStatus('<b>Video is ready!</b> Play it below, then download it for TikTok or Status.'+
       (ext==='webm'?' (Is phone par video WebM bani hai, asal app me MP4 milegi.)':''));
   };
   state.recording=true;
@@ -1117,7 +1117,7 @@ function makeVideo(){
   function frame(now){
     var el=now-t0,p=clamp01(el/DUR);
     bar.style.width=(p*100)+'%';
-    $('btnVideo').textContent='🎬 Video ban rahi hai… '+Math.ceil((DUR-el)/1000)+' second';
+    $('btnVideo').textContent='🎬 Making video… '+Math.ceil((DUR-el)/1000)+' second';
     var zoom=.82+.18*ease(clamp01(el/2200))+.05*clamp01((el-2200)/6800);
     var priceP=clamp01((el-5200)/700);
     var priceS=priceP<=0?0:(priceP<1?ease(priceP)*1.18-.18*ease(clamp01((el-5900)/500)):1);
