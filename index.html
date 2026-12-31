@@ -813,7 +813,7 @@ function autoMahol(){
   else if(/charger|handsfree|earbud|mobile|phone|usb|cable|speaker|watch|electronic|gaming|led|bulb/.test(t)){style='premium';why='electronic recognised, premium blue style'}
   else if(/bach|toy|khilona|game|puzzle|car|spinner|keychain|combs|kanghi|ainak|sunglass|kids/.test(t)){style='rang';why='kids/colourful item recognised, colourful style'}
   state.posterStyle=style;
-  Array.prototype.forEach.call($('posterTiles').children,function(x){x.classList.toggle('on',x.dataset.pstyle===style)});
+  if($('posterTiles'))Array.prototype.forEach.call($('posterTiles').children,function(x){x.classList.toggle('on',x.dataset.pstyle===style)});
   return why;
 }
 function suggestHeadline(){
