@@ -181,8 +181,7 @@ footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;paddi
       <div class="proto">PROTOTYPE</div>
     </div>
     <div class="steps" aria-hidden="true">
-      <span><b>1</b> Photo</span><span><b>2</b> AI Scene</span>
-      <span><b>3</b> Size</span><span><b>4</b> Price + Download</span>
+      <span><b>1</b> Photo</span><span><b>2</b> AI Scene</span><span><b>3</b> Download</span>
     </div>
   </div>
 </header>
@@ -193,7 +192,7 @@ footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;paddi
   <section class="preview-col">
     <div class="card preview-card">
       <div class="stage" id="stage">
-        <canvas id="cv" width="1080" height="1080" aria-label="Finished photo preview"></canvas>
+        <canvas id="cv" width="1080" height="1920" aria-label="Finished photo preview"></canvas>
         <div class="badge-live" id="liveBadge">LIVE PREVIEW</div>
         <div class="busy" id="busy"><div><div class="spin"></div><span id="busyTxt">Removing background…</span></div></div>
       </div>
@@ -233,30 +232,7 @@ footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;paddi
     </div>
 
     <div class="card">
-      <h2><span class="num">2</span> Remove Background</h2>
-      <p class="hint">AI recognises your product and removes everything behind it, keeping the product whole. First time the AI downloads to your phone, then it runs fast.</p>
-      <div style="height:12px"></div>
-      <button class="big-btn btn-green" id="btnRemove" type="button">✨ &nbsp;Remove Background</button>
-      <div class="range-lab"><span>Cleaning strength</span><span id="tolVal">45</span></div>
-      <input type="range" id="tol" min="15" max="95" value="45" aria-label="Cleaning strength">
-      <button class="big-btn btn-ghost" id="btnUndo" type="button" style="min-height:50px;font-size:15px">Bring back original photo</button>
-    </div>
-
-    <div class="card">
-      <h2><span class="num">3</span> Choose Size</h2>
-      <div class="tiles" id="sizeTiles">
-        <button class="tile on" type="button" data-size="square"><span class="shape shape-sq"></span>Square<small>WhatsApp · Instagram</small></button>
-        <button class="tile" type="button" data-size="story"><span class="shape shape-tall"></span>Tall<small>TikTok · Reels · Status</small></button>
-        <button class="tile" type="button" data-size="wide"><span class="shape shape-wide"></span>Wide<small>Facebook post</small></button>
-      </div>
-      <div class="range-lab"><span>Product size</span><span id="scaleVal">100%</span></div>
-      <input type="range" id="scale" min="55" max="140" value="100" aria-label="Product size">
-      <div class="range-lab"><span>Brightness</span><span id="briVal">100%</span></div>
-      <input type="range" id="bri" min="70" max="140" value="100" aria-label="Roshni">
-    </div>
-
-    <div class="card">
-      <h2><span class="num">4</span> Name and Price</h2>
+      <h2>Add Price / Name (optional)</h2>
       <label class="fl" for="pName">Product name</label>
       <input type="text" id="pName" placeholder="e.g. Mybulen" maxlength="42">
       <label class="fl" for="pPrice">Price</label>
@@ -339,7 +315,7 @@ footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;paddi
 "use strict";
 var cv=document.getElementById('cv'), ctx=cv.getContext('2d');
 var SIZES={square:[1080,1080],story:[1080,1920],wide:[1600,900]};
-var state={env:'studio',size:'square',scale:1,bri:1,offX:0,offY:0,before:false,poster:false,posterStyle:'rang',textOn:false,
+var state={env:'studio',size:'story',scale:1,bri:1,offX:0,offY:0,before:false,poster:false,posterStyle:'rang',textOn:false,
   product:null,original:null,isDemo:true,bgRemoved:true,recording:false};
 var $=function(id){return document.getElementById(id)};
 function setStatus(html){$('status').innerHTML=html}
@@ -866,7 +842,7 @@ async function runRemoval(auto){
     var envMap={safed:'pharmacy',premium:'premium',kaala:'premium',rang:'studio'};
     state.env=envMap[state.posterStyle]||'studio';render();
     
-    setStatus('<b>Done!</b> AI removed the background and kept the product whole. Auto Scene: '+why+'. Your clean premium photo is ready. Add price or name only if you want, from section 4.');
+    setStatus('<b>Done!</b> AI removed the background and kept the product whole. Auto Scene: '+why+'. Your clean premium photo is ready. Add price or name only if you want, below if you want.');
   }catch(err){
     state.product=cloneCanvas(state.original);state.bgRemoved=false;render();
     setStatus('<b>AI could not remove the background.</b> Check your internet and tap the button again. Your original photo is untouched. <small>('+String(err&&err.message||err).slice(0,120)+')</small>');
@@ -999,13 +975,13 @@ $('camShutter').addEventListener('click',function(){
 document.addEventListener('keydown',function(e){
   if(e.key==='Escape'&&!$('camOverlay').hidden)closeCamera();
 });
-$('btnRemove').addEventListener('click',function(){runRemoval(false)});
-$('btnUndo').addEventListener('click',function(){
+if($('btnRemove'))$('btnRemove').addEventListener('click',function(){runRemoval(false)});
+if($('btnUndo'))$('btnUndo').addEventListener('click',function(){
   if(state.original){state.product=cloneCanvas(state.original);state.bgRemoved=false;
     state.offX=0;state.offY=0;render();
     setStatus('Original photo is back. Tap the button above to remove the background again.');}
 });
-$('tol').addEventListener('input',function(){
+if($('tol'))$('tol').addEventListener('input',function(){
   $('tolVal').textContent=this.value;
   setStatus('<b>AI recognises the product itself now.</b> To remove the background again, tap the button above.');
 });
@@ -1021,16 +997,16 @@ function tileGroup(id,attr,fn){
 if($('envTiles'))tileGroup('envTiles','env',function(v){state.env=v;render()});
 $('btnText').addEventListener('click',function(){state.textOn=!state.textOn;this.textContent=state.textOn?'Hide Price / Name Text':'Add Price / Name Text';render()});
 if($('posterTiles'))tileGroup('posterTiles','pstyle',function(v){state.posterStyle=v;if(state.poster)render()});
-tileGroup('sizeTiles','size',function(v){
+if($('sizeTiles'))tileGroup('sizeTiles','size',function(v){
   state.size=v;cv.width=SIZES[v][0];cv.height=SIZES[v][1];render();
   var msg={square:'<b>Square size:</b> best for WhatsApp and Instagram.',
     story:'<b>Tall size:</b> best for TikTok, Reels and Status.',
     wide:'<b>Wide size:</b> best for Facebook posts.'};
   setStatus(msg[v]);
 });
-$('scale').addEventListener('input',function(){
+if($('scale'))$('scale').addEventListener('input',function(){
   state.scale=this.value/100;$('scaleVal').textContent=this.value+'%';render();});
-$('bri').addEventListener('input',function(){
+if($('bri'))$('bri').addEventListener('input',function(){
   state.bri=this.value/100;$('briVal').textContent=this.value+'%';render();});
 ['pName','pPrice','pShop','pHead','pFeat'].forEach(function(id){
   $(id).addEventListener('input',function(){render()});});
