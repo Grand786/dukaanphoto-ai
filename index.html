@@ -243,6 +243,8 @@ footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;paddi
         <button class="tile" type="button" data-env="dukaan"><span class="sw sw-dukaan"></span>Shop<small>Shelf scene</small></button>
         <button class="tile" type="button" data-env="kitchen"><span class="sw sw-kitchen"></span>Kitchen<small>Home style</small></button>
         <button class="tile" type="button" data-env="nature"><span class="sw sw-nature"></span>Nature<small>Outdoor</small></button>
+        <button class="tile" type="button" data-env="pharmacy"><span class="sw sw-studio"></span>Pharmacy<small>Medicine</small></button>
+        <button class="tile" type="button" data-env="premium"><span class="sw sw-eid"></span>Premium<small>Electronics</small></button>
         <button class="tile" type="button" data-env="eid"><span class="sw sw-eid"></span>Eid Special<small>For sales</small></button>
       </div>
     </div>
@@ -269,15 +271,17 @@ footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;paddi
       <label class="fl" for="pShop">Shop name</label>
       <input type="text" id="pShop" value="Meri Shop" maxlength="34">
       <div style="height:14px"></div>
+      <button class="big-btn btn-green" id="btnText" type="button">Add Price / Name Text</button>
+      <div style="height:10px"></div>
       <button class="big-btn btn-ghost" id="btnShare" type="button">💬 &nbsp;Share on WhatsApp</button>
     </div>
 
     <div class="card">
       <h2><span class="num">6</span> Poster Template</h2>
-      <p class="hint">Like the sample posters: big headline on top, star price badge, feature badges, shop name at the bottom. You can write the headline in Urdu script and it will render in a beautiful Urdu font. Auto Scene recognises the product and picks the style, you can change it. Shop name is saved after you type it once.</p>
+      <p class="hint">Like the sample posters: big headline on top, star price badge, feature badges, shop name at the bottom. Auto Scene recognises the product and picks the style, you can change it. Shop name is saved after you type it once.</p>
       <div style="height:12px"></div>
       <label class="fl" for="pHead">Big headline</label>
-      <input type="text" id="pHead" dir="auto" value="درد بخار کا حل!" maxlength="34">
+      <input type="text" id="pHead" dir="auto" value="Pain and Fever Relief!" maxlength="34">
       <label class="fl" for="pFeat">Feature badges (comma separated, up to 4)</label>
       <input type="text" id="pFeat" dir="auto" value="3.1A Fast, Strong Body, HD Quality" maxlength="70">
       <div class="tiles" id="posterTiles" style="margin-top:12px">
@@ -359,7 +363,7 @@ footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;paddi
 "use strict";
 var cv=document.getElementById('cv'), ctx=cv.getContext('2d');
 var SIZES={square:[1080,1080],story:[1080,1920],wide:[1600,900]};
-var state={env:'studio',size:'square',scale:1,bri:1,offX:0,offY:0,before:false,poster:false,posterStyle:'rang',
+var state={env:'studio',size:'square',scale:1,bri:1,offX:0,offY:0,before:false,poster:false,posterStyle:'rang',textOn:false,
   product:null,original:null,isDemo:true,bgRemoved:true,recording:false};
 var $=function(id){return document.getElementById(id)};
 function setStatus(html){$('status').innerHTML=html}
@@ -562,7 +566,32 @@ function sceneEid(g,W,H,t){
   for(var j=0;j<4;j++){g.beginPath();g.moveTo(0,H*(.855+j*.04));g.lineTo(W,H*(.855+j*.04));g.stroke()}
   ellipse(g,W/2,H*.865,W*.30,H*.04,'rgba(242,179,61,.20)');
 }
-var SCENES={studio:sceneStudio,dukaan:sceneShop,kitchen:sceneKitchen,nature:sceneNature,eid:sceneEid};
+function scenePharmacy(g,W,H){
+  g.fillStyle=grad(g,0,0,0,H,[[0,'#eef6f4'],[.55,'#dcebe6'],[1,'#b9d2c9']]);g.fillRect(0,0,W,H);
+  // blurred shelves with bottles
+  [0.16,0.34,0.52].forEach(function(sy,row){
+    var y=H*sy;
+    for(var i=0;i<9;i++){
+      var x=W*(0.04+i*0.11),bw=W*0.055,bh=H*(0.09+((i+row)%3)*0.018);
+      g.fillStyle=['rgba(15,118,110,.35)','rgba(37,99,235,.30)','rgba(255,255,255,.75)','rgba(246,196,83,.40)'][(i+row)%4];
+      rr(g,x,y-bh,bw,bh,8);g.fill();
+      g.fillStyle='rgba(255,255,255,.55)';rr(g,x+bw*0.18,y-bh*0.72,bw*0.64,bh*0.34,4);g.fill();
+    }
+    g.fillStyle='rgba(255,255,255,.9)';g.fillRect(0,y,W,H*0.012);
+    g.fillStyle='rgba(15,80,70,.18)';g.fillRect(0,y+H*0.012,W,H*0.02);
+  });
+  ellipse(g,W/2,H*.60,W*.40,H*.30,'rgba(255,255,255,.55)');
+  g.fillStyle=grad(g,0,H*.78,0,H,[[0,'#f4faf8'],[1,'#cfe0da']]);g.fillRect(0,H*.78,W,H*.22);
+  ellipse(g,W/2,H*.845,W*.30,H*.045,'rgba(255,255,255,.9)');
+}
+function scenePremium(g,W,H){
+  g.fillStyle=grad(g,0,0,0,H,[[0,'#0a1f44'],[.55,'#071633'],[1,'#030b1f']]);g.fillRect(0,0,W,H);
+  ellipse(g,W/2,H*.52,W*.46,H*.38,'rgba(56,150,255,.22)');
+  g.strokeStyle='rgba(120,190,255,.45)';g.lineWidth=3;
+  [0.30,0.38,0.46].forEach(function(r){g.beginPath();g.ellipse(W/2,H*.54,W*r,H*r*.72,0,0,7);g.stroke()});
+  ellipse(g,W/2,H*.845,W*.28,H*.04,'rgba(120,190,255,.35)');
+}
+var SCENES={studio:sceneStudio,dukaan:sceneShop,kitchen:sceneKitchen,nature:sceneNature,eid:sceneEid,pharmacy:scenePharmacy,premium:scenePremium};
 /* ---------------- render ---------------- */
 function fitFont(g,text,maxW,base,weight,family){
   var s=base;g.font=weight+' '+s+'px '+family;
@@ -642,7 +671,8 @@ function render(anim){
     g.restore();
     state._box={x:cx-targetW/2,y:baseY-targetH,w:targetW,h:targetH};
   }
-  var name=$('pName').value.trim(),price=$('pPrice').value.trim(),shop=$('pShop').value.trim();
+  var showText=state.textOn||state.poster;
+  var name=showText?$('pName').value.trim():'',price=showText?$('pPrice').value.trim():'',shop=showText?$('pShop').value.trim():'';
   // product name
   if(name&&anim.nameA>0&&!state.poster){
     g.save();g.globalAlpha=anim.nameA;
@@ -812,11 +842,11 @@ function autoMahol(){
 }
 function suggestHeadline(){
   var t=($('pName').value).toLowerCase();
-  if(/dawai|medicine|mybulen|tablet|syrup|pain|fever/.test(t))return 'درد بخار کا حل!';
-  if(/charger/.test(t))return 'سپر فاسٹ چارجر!';
-  if(/handsfree|earbud/.test(t))return 'باس ساؤنڈ ہینڈز فری!';
-  if(/ainak|sunglass/.test(t))return 'اسٹائل والی عینک!';
-  return $('pName').value.trim()||'نئی چیز آ گئی!';
+  if(/dawai|medicine|mybulen|tablet|syrup|pain|fever/.test(t))return 'Pain and Fever Relief!';
+  if(/charger/.test(t))return 'Super Fast Charger!';
+  if(/handsfree|earbud/.test(t))return 'Bass Sound Handsfree!';
+  if(/ainak|sunglass/.test(t))return 'Stylish Sunglasses!';
+  return $('pName').value.trim()||'New Arrival!';
 }
 var aiRemoveFn=null,aiBusy=false;
 function canvasBlob(c){return new Promise(function(res){c.toBlob(res,'image/png')})}
@@ -847,7 +877,10 @@ async function runRemoval(auto){
     state.product=cropTransparent(cut);
     state.bgRemoved=true;state.before=false;syncBefore();render();
     var why=autoMahol();
-    setStatus('<b>Done!</b> AI removed the background and kept the product whole. Auto Scene: '+why+'. Tap Make Poster; change the style from the tiles if you like.');
+    var envMap={safed:'pharmacy',premium:'premium',kaala:'premium',rang:'studio'};
+    state.env=envMap[state.posterStyle]||'studio';
+    Array.prototype.forEach.call($('envTiles').children,function(x){x.classList.toggle('on',x.dataset.env===state.env)});
+    setStatus('<b>Done!</b> AI removed the background and kept the product whole. Auto Scene: '+why+'. Your clean premium photo is ready. Add price or name only if you want, from section 5.');
   }catch(err){
     state.product=cloneCanvas(state.original);state.bgRemoved=false;render();
     setStatus('<b>AI could not remove the background.</b> Check your internet and tap the button again. Your original photo is untouched.');
@@ -1000,13 +1033,14 @@ function tileGroup(id,attr,fn){
   });
 }
 tileGroup('envTiles','env',function(v){state.env=v;render()});
+$('btnText').addEventListener('click',function(){state.textOn=!state.textOn;this.textContent=state.textOn?'Hide Price / Name Text':'Add Price / Name Text';render()});
 tileGroup('posterTiles','pstyle',function(v){state.posterStyle=v;if(state.poster)render()});
 $('btnPoster').addEventListener('click',function(){state.poster=!state.poster;if(state.poster){autoMahol();if(!$('pHead').value.trim())$('pHead').value=suggestHeadline();}this.textContent=state.poster?'🖼  Back to Normal Photo':'🎨  Make Poster';render();setStatus(state.poster?'<b>Poster is ready.</b> Change the headline, price and features, then download the HD photo.':'Back to the normal photo.')});
 tileGroup('sizeTiles','size',function(v){
   state.size=v;cv.width=SIZES[v][0];cv.height=SIZES[v][1];render();
   var msg={square:'<b>Square size:</b> best for WhatsApp and Instagram.',
-    story:'<b>Tall size:</b> TikTok, Reels aur Status ke liye best.',
-    wide:'<b>Wide size:</b> Facebook post ke liye best.'};
+    story:'<b>Tall size:</b> best for TikTok, Reels and Status.',
+    wide:'<b>Wide size:</b> best for Facebook posts.'};
   setStatus(msg[v]);
 });
 $('scale').addEventListener('input',function(){
