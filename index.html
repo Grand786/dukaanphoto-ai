@@ -284,6 +284,7 @@ footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;paddi
         <button class="tile on" type="button" data-pstyle="rang">Rang Biranga<small>Bachon ki cheez</small></button>
         <button class="tile" type="button" data-pstyle="kaala">Kaala Sunehra<small>Charger · Handsfree</small></button>
         <button class="tile" type="button" data-pstyle="safed">Safed Saaf<small>Har product</small></button>
+        <button class="tile" type="button" data-pstyle="premium">Premium Neela<small>TV · Remote · English</small></button>
       </div>
       <div style="height:12px"></div>
       <button class="big-btn btn-coral" id="btnPoster" type="button">🎨 &nbsp;Poster Banao</button>
@@ -577,7 +578,12 @@ function pill(g,cx,cy,text,fs,bg,fg,padX){
   return w;
 }
 function posterScene(g,W,H){
-  if(state.posterStyle==='kaala'){
+  if(state.posterStyle==='premium'){
+    g.fillStyle=grad(g,0,0,0,H,[[0,'#0a1f44'],[.55,'#071633'],[1,'#030b1f']]);g.fillRect(0,0,W,H);
+    ellipse(g,W/2,H*.52,W*.46,H*.38,'rgba(56,150,255,.20)');
+    g.strokeStyle='rgba(120,190,255,.45)';g.lineWidth=3;
+    [0.30,0.38,0.46].forEach(function(r){g.beginPath();g.ellipse(W/2,H*.54,W*r,H*r*.72,0,0,7);g.stroke()});
+  }else if(state.posterStyle==='kaala'){
     g.fillStyle=grad(g,0,0,0,H,[[0,'#1a1a1e'],[.6,'#0c0c0f'],[1,'#262019']]);g.fillRect(0,0,W,H);
     ellipse(g,W/2,H*.52,W*.44,H*.36,'rgba(246,196,83,.16)');
     g.strokeStyle='rgba(246,196,83,.55)';g.lineWidth=6;g.strokeRect(18,18,W-36,H-36);
@@ -712,14 +718,14 @@ function render(anim){
       var x=fx-total/2;
       feats.forEach(function(f,i){
         pill(g,x+widths[i]/2,fy,'✓ '+f,Math.round(W*.028),
-          state.posterStyle==='kaala'?'rgba(246,196,83,.95)':'rgba(7,42,31,.92)',
+          state.posterStyle==='kaala'?'rgba(246,196,83,.95)':state.posterStyle==='premium'?'rgba(20,70,160,.92)':'rgba(7,42,31,.92)',
           state.posterStyle==='kaala'?'#1a1a1e':'#ffffff',W*.027);
         x+=widths[i]+W*.018;});
       g.restore();
     }
     if(shop){
       g.save();
-      g.fillStyle=state.posterStyle==='kaala'?'#f6c453':'#072a1f';
+      g.fillStyle=state.posterStyle==='kaala'?'#f6c453':state.posterStyle==='premium'?'#0a2a5e':'#072a1f';
       g.fillRect(0,H*.915,W,H*.085);
       g.fillStyle=state.posterStyle==='kaala'?'#1a1a1e':'#ffffff';
       g.textAlign='center';g.textBaseline='middle';
@@ -796,7 +802,7 @@ function autoMahol(){
   var t=($('pName').value+' '+$('pHead').value).toLowerCase();
   var style='safed',why='aam product, safed saaf style';
   if(/dawai|medicine|mybulen|tablet|syrup|pain|fever|bukhar|dard|pharmacy|vitamin/.test(t)){style='safed';why='dawai pehchani, safed pharmacy wala style'}
-  else if(/charger|handsfree|earbud|mobile|phone|usb|cable|speaker|watch|electronic|gaming|led|bulb/.test(t)){style='kaala';why='electronic pehchana, kaala sunehra premium style'}
+  else if(/charger|handsfree|earbud|mobile|phone|usb|cable|speaker|watch|electronic|gaming|led|bulb/.test(t)){style='premium';why='electronic pehchana, premium neela English style'}
   else if(/bach|toy|khilona|game|puzzle|car|spinner|keychain|combs|kanghi|ainak|sunglass|kids/.test(t)){style='rang';why='bachon/rang wali cheez pehchani, rang biranga style'}
   state.posterStyle=style;
   Array.prototype.forEach.call($('posterTiles').children,function(x){x.classList.toggle('on',x.dataset.pstyle===style)});
