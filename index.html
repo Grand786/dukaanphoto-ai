@@ -272,6 +272,23 @@ footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;paddi
       <button class="big-btn btn-ghost" id="btnShare" type="button">💬 &nbsp;WhatsApp / Share Karo</button>
     </div>
 
+    <div class="card">
+      <h2><span class="num">6</span> Poster template</h2>
+      <p class="hint">Sample poster jaisa: upar bada headline, qeemat ka sitara badge, feature badge, neeche dukaan ka naam. Sab tum khud likho ge.</p>
+      <div style="height:12px"></div>
+      <label class="fl" for="pHead">Bada headline</label>
+      <input type="text" id="pHead" value="Super Fast Charger!" maxlength="34">
+      <label class="fl" for="pFeat">Feature badge (comma se alag, 4 tak)</label>
+      <input type="text" id="pFeat" value="3.1A Fast, Mazboot Body, HD Quality" maxlength="70">
+      <div class="tiles" id="posterTiles" style="margin-top:12px">
+        <button class="tile on" type="button" data-pstyle="rang">Rang Biranga<small>Bachon ki cheez</small></button>
+        <button class="tile" type="button" data-pstyle="kaala">Kaala Sunehra<small>Charger · Handsfree</small></button>
+        <button class="tile" type="button" data-pstyle="safed">Safed Saaf<small>Har product</small></button>
+      </div>
+      <div style="height:12px"></div>
+      <button class="big-btn btn-coral" id="btnPoster" type="button">🎨 &nbsp;Poster Banao</button>
+    </div>
+
     <div class="card" id="videoCard">
       <h2><span class="num">▶</span> 10 second video</h2>
       <p class="hint">Photo se chhoti si video banegi: product aayega, qeemat chamkegi, dukaan ka naam aayega. TikTok aur Status ke liye tayyar.</p>
@@ -341,7 +358,7 @@ footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;paddi
 "use strict";
 var cv=document.getElementById('cv'), ctx=cv.getContext('2d');
 var SIZES={square:[1080,1080],story:[1080,1920],wide:[1600,900]};
-var state={env:'studio',size:'square',scale:1,bri:1,offX:0,offY:0,before:false,
+var state={env:'studio',size:'square',scale:1,bri:1,offX:0,offY:0,before:false,poster:false,posterStyle:'rang',
   product:null,original:null,isDemo:true,bgRemoved:true,recording:false};
 var $=function(id){return document.getElementById(id)};
 function setStatus(html){$('status').innerHTML=html}
@@ -559,6 +576,34 @@ function pill(g,cx,cy,text,fs,bg,fg,padX){
   g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(text,cx,cy+2);
   return w;
 }
+function posterScene(g,W,H){
+  if(state.posterStyle==='kaala'){
+    g.fillStyle=grad(g,0,0,0,H,[[0,'#1a1a1e'],[.6,'#0c0c0f'],[1,'#262019']]);g.fillRect(0,0,W,H);
+    ellipse(g,W/2,H*.52,W*.44,H*.36,'rgba(246,196,83,.16)');
+    g.strokeStyle='rgba(246,196,83,.55)';g.lineWidth=6;g.strokeRect(18,18,W-36,H-36);
+  }else if(state.posterStyle==='safed'){
+    sceneStudio(g,W,H);
+  }else{
+    g.fillStyle=grad(g,0,0,W,H,[[0,'#ff8a3c'],[.45,'#ff4d6d'],[1,'#7b2ff7']]);g.fillRect(0,0,W,H);
+    ellipse(g,W*.16,H*.20,W*.30,H*.20,'rgba(255,255,255,.22)');
+    ellipse(g,W*.88,H*.72,W*.34,H*.24,'rgba(255,214,64,.30)');
+    ellipse(g,W/2,H*.55,W*.42,H*.34,'rgba(255,255,255,.20)');
+  }
+}
+function starBadge(g,cx,cy,r,text){
+  g.save();g.translate(cx,cy);g.rotate(-.12);
+  g.beginPath();
+  for(var i=0;i<24;i++){var ang=i*Math.PI/12,rad=i%2?r*.78:r;
+    var x=Math.cos(ang)*rad,y=Math.sin(ang)*rad;
+    if(i===0)g.moveTo(x,y);else g.lineTo(x,y);}
+  g.closePath();
+  g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=22;g.shadowOffsetY=8;
+  g.fillStyle='#ffd60a';g.fill();g.shadowColor='transparent';
+  g.lineWidth=5;g.strokeStyle='#e63e22';g.stroke();
+  g.fillStyle='#b91c1c';g.textAlign='center';g.textBaseline='middle';
+  var fs=fitFont(g,text,r*1.25,64,'800','Sora,sans-serif');
+  g.fillText(text,0,2);g.restore();
+}
 function render(anim){
   anim=anim||{zoom:1,nameA:1,priceS:1,shopA:1,ctaA:0,t:0};
   var W=cv.width,H=cv.height,g=ctx;
@@ -569,7 +614,7 @@ function render(anim){
     pill(g,W/2,H*.07,'PEHLE — asal photo',Math.round(W*.032),'rgba(7,42,31,.88)','#fff',W*.035);
     return;
   }
-  SCENES[state.env](g,W,H,anim.t||0);
+  if(state.poster)posterScene(g,W,H);else SCENES[state.env](g,W,H,anim.t||0);
   var wide=state.size==='wide',story=state.size==='story';
   // product
   if(state.product){
@@ -593,7 +638,7 @@ function render(anim){
   }
   var name=$('pName').value.trim(),price=$('pPrice').value.trim(),shop=$('pShop').value.trim();
   // product name
-  if(name&&anim.nameA>0){
+  if(name&&anim.nameA>0&&!state.poster){
     g.save();g.globalAlpha=anim.nameA;
     if(wide){
       g.textAlign='left';g.textBaseline='middle';
@@ -619,7 +664,8 @@ function render(anim){
     g.fillText('✦ Eid Mubarak ✦',W/2,H*(story?.155:.145));g.restore();
   }
   // price badge
-  if(price&&anim.priceS>0.01){
+  if(price&&state.poster&&anim.priceS>0.01){starBadge(g,W*.83,H*.24,W*.145,price)}
+  else if(price&&anim.priceS>0.01){
     g.save();
     var bx=wide?W*.30:W*.815,by=wide?H*.70:(story?H*.235:H*.205);
     g.translate(bx,by);g.rotate(-.10);g.scale(anim.priceS,anim.priceS);
@@ -641,11 +687,45 @@ function render(anim){
     pill(g,wide?W*.24:W/2,H*(story?.925:.935),'💬  Order karne ke liye message karein',
       Math.round(W*(wide?.030:.034)),'#ff5a3c','#ffffff',W*.04);
     g.restore();
-  }else if(shop&&anim.shopA>0){
+  }else if(shop&&anim.shopA>0&&!state.poster){
     g.save();g.globalAlpha=anim.shopA;
     pill(g,wide?W*.24:W/2,H*(story?.935:.94),'🛍  '+shop,
       Math.round(W*(wide?.032:.036)),'rgba(255,255,255,.95)','#0b3d2e',W*.04);
     g.restore();
+  }
+  if(state.poster){
+    var head=$('pHead').value.trim();
+    if(head){
+      g.save();g.textAlign='center';g.textBaseline='middle';
+      var hfs=fitFont(g,head,W*.88,92,'800','Sora,sans-serif');
+      g.lineWidth=Math.max(6,hfs*.14);g.strokeStyle=state.posterStyle==='safed'?'#0f766e':'rgba(0,0,0,.55)';
+      g.strokeText(head,W/2,H*.085);
+      g.fillStyle=state.posterStyle==='kaala'?'#f6c453':'#ffffff';
+      g.fillText(head,W/2,H*.085);g.restore();
+    }
+    var feats=$('pFeat').value.split(',').map(function(x){return x.trim()}).filter(Boolean).slice(0,4);
+    if(feats.length){
+      var fy=H*.845,fx=W/2;
+      g.save();g.font='800 '+Math.round(W*.028)+'px "Plus Jakarta Sans",sans-serif';
+      var widths=feats.map(function(f){return g.measureText('✓ '+f).width+W*.055});
+      var total=widths.reduce(function(a,b){return a+b},0)+ (feats.length-1)*W*.018;
+      var x=fx-total/2;
+      feats.forEach(function(f,i){
+        pill(g,x+widths[i]/2,fy,'✓ '+f,Math.round(W*.028),
+          state.posterStyle==='kaala'?'rgba(246,196,83,.95)':'rgba(7,42,31,.92)',
+          state.posterStyle==='kaala'?'#1a1a1e':'#ffffff',W*.027);
+        x+=widths[i]+W*.018;});
+      g.restore();
+    }
+    if(shop){
+      g.save();
+      g.fillStyle=state.posterStyle==='kaala'?'#f6c453':'#072a1f';
+      g.fillRect(0,H*.915,W,H*.085);
+      g.fillStyle=state.posterStyle==='kaala'?'#1a1a1e':'#ffffff';
+      g.textAlign='center';g.textBaseline='middle';
+      var sfs=fitFont(g,'Available at: '+shop,W*.92,52,'800','Sora,sans-serif');
+      g.fillText('Available at: '+shop,W/2,H*.958);g.restore();
+    }
   }
   // watermark
   g.save();g.fillStyle=state.env==='eid'?'rgba(255,255,255,.55)':'rgba(16,35,28,.45)';
@@ -893,6 +973,8 @@ function tileGroup(id,attr,fn){
   });
 }
 tileGroup('envTiles','env',function(v){state.env=v;render()});
+tileGroup('posterTiles','pstyle',function(v){state.posterStyle=v;if(state.poster)render()});
+$('btnPoster').addEventListener('click',function(){state.poster=!state.poster;this.textContent=state.poster?'🖼  Aam Photo Par Wapas':'🎨  Poster Banao';render();setStatus(state.poster?'<b>Poster tayyar hai.</b> Headline, qeemat aur feature badal kar dekho, phir HD photo download karo.':'Aam photo par wapas aa gaye.')});
 tileGroup('sizeTiles','size',function(v){
   state.size=v;cv.width=SIZES[v][0];cv.height=SIZES[v][1];render();
   var msg={square:'<b>Square size:</b> WhatsApp aur Instagram ke liye best.',
@@ -904,7 +986,7 @@ $('scale').addEventListener('input',function(){
   state.scale=this.value/100;$('scaleVal').textContent=this.value+'%';render();});
 $('bri').addEventListener('input',function(){
   state.bri=this.value/100;$('briVal').textContent=this.value+'%';render();});
-['pName','pPrice','pShop'].forEach(function(id){
+['pName','pPrice','pShop','pHead','pFeat'].forEach(function(id){
   $(id).addEventListener('input',function(){render()});});
 
 /* before / after */
