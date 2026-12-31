@@ -274,7 +274,7 @@ footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;paddi
 
     <div class="card">
       <h2><span class="num">6</span> Poster Template</h2>
-      <p class="hint">Sample poster jaisa: upar bada headline, qeemat ka sitara badge, feature badge, neeche dukaan ka naam. Headline asal Urdu script me likho, dayen se bayen khoobsurat Urdu font me aayega. Auto Mahol product pehchan kar style khud choose karega, tum badal bhi sakte ho. Shop ka naam ek dafa likho, save ho jayega.</p>
+      <p class="hint">Like the sample posters: big headline on top, star price badge, feature badges, shop name at the bottom. You can write the headline in Urdu script and it will render in a beautiful Urdu font. Auto Scene recognises the product and picks the style, you can change it. Shop name is saved after you type it once.</p>
       <div style="height:12px"></div>
       <label class="fl" for="pHead">Big headline</label>
       <input type="text" id="pHead" dir="auto" value="درد بخار کا حل!" maxlength="34">
@@ -336,7 +336,7 @@ footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;paddi
 <div class="cam-overlay" id="camOverlay" hidden role="dialog" aria-modal="true" aria-label="Camera">
   <video id="camVideo" autoplay playsinline muted></video>
   <div class="cam-top">
-    <div class="cam-note" id="camNote">Allow camera permission — when your phone asks, tap <b>Allow</b> dabao.</div>
+    <div class="cam-note" id="camNote">Allow camera permission — when your phone asks, tap <b>Allow</b>.</div>
     <button class="cam-close" id="camClose" type="button">✕ Close</button>
   </div>
   <div class="cam-msg" id="camMsg" hidden>
@@ -922,9 +922,9 @@ function openCamera(){
   $('camOverlay').hidden=false;
   $('camMsg').hidden=true;
   $('camShutter').disabled=true;
-  $('camNote').innerHTML='Allow camera permission — when your phone asks, tap <b>Allow</b> dabao.';
+  $('camNote').innerHTML='Allow camera permission — when your phone asks, tap <b>Allow</b>.';
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-    camError('Is app ke andar live camera ki sahulat nahi mili. Neeche wala doosra tareeqa dabao, wahan se phone ka camera ya gallery khul jayegi.');
+    camError('Live camera is not available inside this app. Use the other option below to open your phone camera or gallery.');
     return;
   }
   /* ijazat wali line pehle dikhe, phir camera maango */
@@ -950,13 +950,13 @@ function openCamera(){
           var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
           $('camNote').textContent='Keep the product in the centre of the frame.';
           $('camShutter').disabled=false;
-        }).catch(function(){camError('Phone ka camera nahi khula. Neeche wala doosra tareeqa dabao, wahan se camera ya gallery khul jayegi.')});
+        }).catch(function(){camError('Phone camera did not open. Use the other option below for camera or gallery.')});
         return;
       }
       if(err&&err.name==='NotAllowedError'){
-        camError('Camera ki ijazat nahi mili. Dobara try karke Allow dabao, ya phone ki setting me is app ko camera ki ijazat do. Tab tak neeche wala doosra tareeqa use karo.');
+        camError('Camera permission was not given. Try again and tap Allow, or allow camera in your phone settings. Meanwhile use the other option below.');
       }else{
-        camError('Phone ka camera yahan nahi khula, app ne roka hoga. Neeche wala doosra tareeqa dabao, wahan se camera ya gallery khul jayegi.');
+        camError('Phone camera did not open here, the app may have blocked it. Use the other option below for camera or gallery.');
       }
     });
   },550);
