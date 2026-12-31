@@ -856,7 +856,7 @@ async function runRemoval(auto){
     state.bgRemoved=true;state.before=false;syncBefore();render();
     var why=autoMahol();
     var envMap={safed:'pharmacy',premium:'premium',kaala:'premium',rang:'studio'};
-    state.env=envMap[state.posterStyle]||'studio';
+    state.env=envMap[state.posterStyle]||'studio';render();
     
     setStatus('<b>Done!</b> AI removed the background and kept the product whole. Auto Scene: '+why+'. Your clean premium photo is ready. Add price or name only if you want, from section 4.');
   }catch(err){
