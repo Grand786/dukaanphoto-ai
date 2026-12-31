@@ -62,7 +62,7 @@ main{display:grid;gap:16px;padding:16px 0 8px}
 .stage{position:relative;border-radius:15px;overflow:hidden;background:#dfe9e2;display:grid;place-items:center;min-height:300px}
 .stage canvas{max-width:100%;max-height:min(72vh,760px);width:auto;height:auto;display:block;touch-action:none;cursor:grab}
 .stage canvas:active{cursor:grabbing}
-.badge-live{position:absolute;bottom:54px;left:10px;background:rgba(7,42,31,.85);color:#fff;font-size:11px;font-weight:800;
+.badge-live{position:absolute;top:10px;left:10px;background:rgba(7,42,31,.65);color:#fff;font-size:10px;font-weight:800;
   letter-spacing:1px;padding:6px 10px;border-radius:999px;pointer-events:none}
 .busy{position:absolute;inset:0;background:rgba(7,42,31,.55);color:#fff;display:none;place-items:center;text-align:center;
   font-weight:800;font-size:17px;padding:20px;z-index:3}
@@ -193,12 +193,12 @@ footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;paddi
   <section class="preview-col">
     <div class="card preview-card">
       <div class="stage" id="stage">
-        <canvas id="cv" width="1080" height="1080" aria-label="Tayyar photo ki jhalak"></canvas>
+        <canvas id="cv" width="1080" height="1080" aria-label="Finished photo preview"></canvas>
         <div class="badge-live" id="liveBadge">LIVE PREVIEW</div>
         <div class="busy" id="busy"><div><div class="spin"></div><span id="busyTxt">Removing background…</span></div></div>
       </div>
       <div class="preview-tools">
-        <div class="seg" role="group" aria-label="Before ya baad">
+        <div class="seg" role="group" aria-label="Before or after">
           <button id="btnBefore" type="button">Before</button>
           <button id="btnAfter" type="button" class="on">After</button>
         </div>
