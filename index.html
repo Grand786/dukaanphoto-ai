@@ -731,7 +731,7 @@ function render(anim){
   g.save();g.fillStyle=state.env==='eid'?'rgba(255,255,255,.55)':'rgba(16,35,28,.45)';
   g.font='700 '+Math.round(W*.020)+'px "Plus Jakarta Sans",sans-serif';
   g.textAlign='right';g.textBaseline='bottom';
-  g.fillText('DukaanPhoto AI',W-16,H-12);g.restore();
+  g.fillText('DukaanPhoto AI',W-16,state.poster?H*.905:H-12);g.restore();
 }
 
 /* ---------------- background removal (real, on-device) ---------------- */
