@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="ur">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>DukaanPhoto AI — Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef4f0; --card:#ffffff; --ink:#10231c; --muted:#5a6d64; --line:#dce7df;
+  --brand:#0b3d2e; --brand2:#0f766e; --coral:#ff5a3c; --coral2:#e63e22; --gold:#f2b33d;
+  --chip:#e7f2ec; --shadow:0 14px 34px rgba(11,61,46,.13);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0a1512; --card:#12211b; --ink:#eef7f2; --muted:#a7bcb1; --line:#22382f; --chip:#1a2f26; --shadow:0 14px 34px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 92px)}
+h1,h2,h3{font-family:Sora,"Plus Jakarta Sans",sans-serif;margin:0}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px}
+
+/* ---------- header ---------- */
+header{background:linear-gradient(135deg,#072a1f,#0b3d2e 55%,#0f766e);color:#fff;overflow:hidden;position:relative}
+header::after{content:"";position:absolute;right:-70px;top:-90px;width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,rgba(242,179,61,.35),transparent 65%)}
+.head-in{position:relative;z-index:1;padding:20px 0 18px;display:flex;gap:14px;align-items:center}
+.logo{width:58px;height:58px;flex:0 0 58px;border-radius:17px;background:linear-gradient(145deg,#ff7a4d,#ff5a3c);
+  display:grid;place-items:center;box-shadow:0 10px 22px rgba(0,0,0,.3)}
+.logo svg{width:36px;height:36px}
+.head-txt{flex:1;min-width:0}
+.head-txt h1{font-size:clamp(24px,5.4vw,38px);letter-spacing:-.5px;line-height:1.05}
+.head-txt h1 span{color:var(--gold)}
+.head-txt p{margin:5px 0 0;font-size:clamp(13px,3.4vw,16px);color:#cfe8dc;font-weight:600}
+.proto{flex:0 0 auto;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.4);color:#fff;
+  font-weight:800;font-size:11px;letter-spacing:1.4px;padding:7px 11px;border-radius:999px}
+.steps{display:flex;gap:6px;padding:0 0 16px;position:relative;z-index:1;flex-wrap:wrap}
+.steps span{flex:1;min-width:96px;text-align:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+  border-radius:11px;padding:8px 4px;font-size:12px;font-weight:700;color:#e6f4ec}
+.steps b{color:var(--gold)}
+
+/* ---------- layout ---------- */
+main{display:grid;gap:16px;padding:16px 0 8px}
+@media(min-width:920px){ main{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}
+  .preview-col{position:sticky;top:14px} body{padding-bottom:24px} }
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:16px}
+.card h2{font-size:18px;display:flex;align-items:center;gap:10px}
+.num{width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:var(--brand2);color:#fff;display:grid;place-items:center;
+  font-size:15px;font-weight:800}
+.hint{color:var(--muted);font-size:13.5px;font-weight:600;margin:8px 0 0;line-height:1.45}
+.controls{display:grid;gap:16px}
+
+/* ---------- preview ---------- */
+.preview-card{padding:12px}
+.stage{position:relative;border-radius:15px;overflow:hidden;background:#dfe9e2;display:grid;place-items:center;min-height:300px}
+.stage canvas{max-width:100%;max-height:min(72vh,760px);width:auto;height:auto;display:block;touch-action:none;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.badge-live{position:absolute;bottom:54px;left:10px;background:rgba(7,42,31,.85);color:#fff;font-size:11px;font-weight:800;
+  letter-spacing:1px;padding:6px 10px;border-radius:999px;pointer-events:none}
+.busy{position:absolute;inset:0;background:rgba(7,42,31,.55);color:#fff;display:none;place-items:center;text-align:center;
+  font-weight:800;font-size:17px;padding:20px;z-index:3}
+.busy.on{display:grid}
+.spin{width:46px;height:46px;border-radius:50%;border:5px solid rgba(255,255,255,.3);border-top-color:#fff;
+  margin:0 auto 12px;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){ .spin{animation-duration:2s} html{scroll-behavior:auto} }
+.preview-tools{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.seg{display:flex;background:var(--chip);border-radius:13px;padding:4px;gap:4px;flex:1;min-width:200px}
+.seg button{flex:1;border:0;background:transparent;color:var(--muted);font-weight:800;font-size:14px;border-radius:10px;min-height:44px}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.drag-note{align-self:center;color:var(--muted);font-size:12.5px;font-weight:700}
+.status{margin-top:10px;background:var(--chip);border-radius:12px;padding:11px 13px;font-size:13.5px;font-weight:700;line-height:1.45}
+.status b{color:var(--brand2)}
+
+/* ---------- buttons & inputs ---------- */
+.big-btn{width:100%;min-height:58px;border:0;border-radius:16px;font-weight:800;font-size:17px;
+  display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 16px;transition:transform .12s}
+.big-btn:active{transform:scale(.985)}
+.btn-coral{background:linear-gradient(145deg,#ff7a4d,var(--coral) 60%,var(--coral2));color:#fff;box-shadow:0 10px 22px rgba(255,90,60,.35)}
+.btn-green{background:linear-gradient(145deg,#12836f,var(--brand2));color:#fff;box-shadow:0 10px 22px rgba(15,118,110,.3)}
+.btn-ghost{background:var(--chip);color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.big-btn:disabled{opacity:.55;cursor:wait}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.btn-row .big-btn{font-size:15px;min-height:54px}
+label.fl{display:block;font-size:13px;font-weight:800;color:var(--muted);margin:14px 0 6px;letter-spacing:.2px}
+input[type=text]{width:100%;min-height:54px;border:2px solid var(--line);border-radius:14px;padding:10px 14px;
+  font-size:17px;font-weight:700;background:var(--card);color:var(--ink);outline:none}
+input[type=text]:focus{border-color:var(--brand2)}
+input[type=range]{width:100%;height:44px;accent-color:var(--brand2);margin:0}
+.range-lab{display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--muted);margin-top:10px}
+
+/* ---------- choice tiles ---------- */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.tiles.env{grid-template-columns:repeat(5,1fr)}
+@media(max-width:560px){ .tiles.env{grid-template-columns:repeat(3,1fr)} }
+.tile{border:2.5px solid var(--line);background:var(--card);border-radius:16px;padding:8px 6px 10px;text-align:center;
+  color:var(--ink);font-weight:800;font-size:13.5px;min-height:44px;transition:border-color .12s,transform .12s}
+.tile:active{transform:scale(.97)}
+.tile.on{border-color:var(--coral);box-shadow:0 6px 16px rgba(255,90,60,.22)}
+.tile .sw{display:block;height:56px;border-radius:11px;margin-bottom:8px;position:relative;overflow:hidden}
+.tile small{display:block;color:var(--muted);font-weight:700;font-size:11.5px;margin-top:2px}
+.sw-studio{background:linear-gradient(180deg,#ffffff,#e8ecea 68%,#cfd8d2)}
+.sw-dukaan{background:linear-gradient(180deg,#f3d9ae 0 62%,#9a5a33 62%)}
+.sw-dukaan::after{content:"";position:absolute;left:8%;right:8%;top:16%;height:8px;border-radius:4px;background:#7c4525;
+  box-shadow:0 18px 0 #7c4525}
+.sw-kitchen{background:repeating-linear-gradient(0deg,#dff0ea 0 12px,#c4ded4 12px 14px),linear-gradient(#dff0ea,#dff0ea)}
+.sw-kitchen::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26%;background:linear-gradient(180deg,#f7f4ec,#d9d2c2)}
+.sw-nature{background:linear-gradient(180deg,#8fd0f2 0 55%,#57a94e 55%)}
+.sw-nature::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#ffd94d;top:7px;right:9px}
+.sw-eid{background:linear-gradient(180deg,#0b4a36,#072a1f)}
+.sw-eid::after{content:"☾";position:absolute;inset:0;display:grid;place-items:center;color:#f2b33d;font-size:30px}
+.shape{display:block;margin:4px auto 8px;border:3px solid var(--brand2);border-radius:6px;background:var(--chip)}
+.shape-sq{width:44px;height:44px}.shape-tall{width:27px;height:48px}.shape-wide{width:58px;height:34px;margin-top:11px}
+.tile.on .shape{border-color:var(--coral)}
+
+/* ---------- video / honest box ---------- */
+video{width:100%;max-height:70vh;border-radius:15px;background:#000;display:block}
+.video-box{display:none;margin-top:12px}
+.video-box.on{display:block}
+.progress{height:12px;background:var(--chip);border-radius:999px;overflow:hidden;margin-top:12px;display:none}
+.progress.on{display:block}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--coral));border-radius:999px}
+.honest{display:grid;gap:12px}
+@media(min-width:700px){.honest{grid-template-columns:1fr 1fr}}
+.honest h3{font-size:15px;margin-bottom:8px}
+.honest ul{margin:0;padding-left:19px;color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.65}
+.honest .real h3{color:var(--brand2)} .honest .demo h3{color:var(--coral2)}
+footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;padding:20px 14px 8px;line-height:1.6}
+
+/* ---------- live camera ---------- */
+[hidden]{display:none!important}
+.cam-overlay{position:fixed;inset:0;z-index:60;background:#000}
+.cam-overlay video{position:absolute;inset:0;width:100%;height:100%;max-height:none;border-radius:0;object-fit:cover}
+.cam-top{position:absolute;top:0;left:0;right:0;display:flex;gap:10px;align-items:flex-start;
+  padding:calc(12px + env(safe-area-inset-top,0px)) 12px 12px}
+.cam-note{flex:1;background:rgba(7,42,31,.88);color:#fff;font-weight:700;font-size:14.5px;line-height:1.45;
+  border-radius:14px;padding:11px 14px}
+.cam-close{flex:0 0 auto;border:0;background:rgba(255,255,255,.94);color:#10231c;font-weight:800;font-size:15px;
+  border-radius:14px;min-height:48px;padding:10px 16px}
+.cam-bottom{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;
+  padding:14px 16px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.cam-shutter{width:100%;max-width:440px;min-height:76px;border:0;border-radius:999px;
+  background:linear-gradient(145deg,#ff7a4d,var(--coral) 60%,var(--coral2));color:#fff;
+  font-weight:800;font-size:21px;display:flex;align-items:center;justify-content:center;gap:14px;
+  box-shadow:0 14px 30px rgba(0,0,0,.45);transition:transform .12s}
+.cam-shutter:active{transform:scale(.98)}
+.cam-shutter span{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:#fff;
+  box-shadow:inset 0 0 0 5px rgba(230,62,34,.35)}
+.cam-shutter:disabled{opacity:.55;cursor:wait}
+.cam-msg{position:absolute;left:16px;right:16px;top:50%;transform:translateY(-50%);max-width:520px;margin:0 auto;
+  background:var(--card);color:var(--ink);border-radius:20px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.cam-msg p{margin:0 0 16px;font-weight:700;font-size:16px;line-height:1.55}
+
+/* ---------- sticky action bar ---------- */
+.actionbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--card) 92%,transparent);
+  backdrop-filter:blur(12px);border-top:1px solid var(--line);
+  padding:10px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.actionbar-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
+@media(min-width:920px){ .actionbar{position:static;background:none;border:0;backdrop-filter:none;padding:0 0 18px} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="head-in">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none"><path d="M8 17h32l-3 23a4 4 0 0 1-4 3.5H15A4 4 0 0 1 11 40L8 17Z" fill="#fff"/><path d="M17 17v-3a7 7 0 0 1 14 0v3" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="29" r="6.5" fill="#ff5a3c"/><circle cx="24" cy="29" r="3" fill="#fff"/></svg>
+      </div>
+      <div class="head-txt">
+        <h1>Dukaan<span>Photo</span> AI</h1>
+        <p>Photo do, bechne wali photo lo — sirf 10 second me</p>
+      </div>
+      <div class="proto">PROTOTYPE</div>
+    </div>
+    <div class="steps" aria-hidden="true">
+      <span><b>1</b> Photo</span><span><b>2</b> Background saaf</span><span><b>3</b> Mahol</span>
+      <span><b>4</b> Size</span><span><b>5</b> Qeemat + Download</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<main>
+  <!-- preview -->
+  <section class="preview-col">
+    <div class="card preview-card">
+      <div class="stage" id="stage">
+        <canvas id="cv" width="1080" height="1080" aria-label="Tayyar photo ki jhalak"></canvas>
+        <div class="badge-live" id="liveBadge">LIVE PREVIEW</div>
+        <div class="busy" id="busy"><div><div class="spin"></div><span id="busyTxt">Background saaf ho raha hai…</span></div></div>
+      </div>
+      <div class="preview-tools">
+        <div class="seg" role="group" aria-label="Pehle ya baad">
+          <button id="btnBefore" type="button">Pehle</button>
+          <button id="btnAfter" type="button" class="on">Baad me</button>
+        </div>
+        <span class="drag-note">Product ko ungli se ghaseet kar jagah badlo</span>
+      </div>
+      <div class="status" id="status">Demo product tayyar hai. Apni photo lagao ya demo par hi mahol badal kar dekho.</div>
+    </div>
+  </section>
+
+  <!-- controls -->
+  <section class="controls">
+    <div class="card">
+      <h2><span class="num">1</span> Photo chuno</h2>
+      <p class="hint">Apne product ki photo camera se lo ya gallery se chuno. Photo tumhare phone se bahar nahi jati, sab kaam yahin hota hai.</p>
+      <div style="height:12px"></div>
+      <button class="big-btn btn-coral" id="btnCamera" type="button" style="min-height:68px;font-size:19px">📷 &nbsp;Camera Se Photo Lo</button>
+      <div style="height:10px"></div>
+      <button class="big-btn btn-green" id="btnGallery" type="button" style="min-height:68px;font-size:19px">🖼️ &nbsp;Gallery Se Photo Chuno</button>
+      <p class="hint" style="text-align:center">Camera dabane par phone ijazat poochhe ga — <b>Allow</b> dabana hai, phir camera yahin isi page par khul jayega.</p>
+      <input type="file" id="fileCamera" accept="image/*" capture="environment" hidden>
+      <input type="file" id="fileGallery" accept="image/*" hidden>
+      <div class="btn-row">
+        <button class="big-btn btn-ghost" id="demoMug" type="button">Demo: Steel Mug</button>
+        <button class="big-btn btn-ghost" id="demoPerfume" type="button">Demo: Perfume</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">2</span> Background saaf karo</h2>
+      <p class="hint">Ek tap me peeche ki deewar aur cheezen hat jayengi. Saada (plain) background wali photo par sab se saaf result aata hai.</p>
+      <div style="height:12px"></div>
+      <button class="big-btn btn-green" id="btnRemove" type="button">✨ &nbsp;Background Saaf Karo</button>
+      <div class="range-lab"><span>Safai ki taqat</span><span id="tolVal">45</span></div>
+      <input type="range" id="tol" min="15" max="95" value="45" aria-label="Safai ki taqat">
+      <button class="big-btn btn-ghost" id="btnUndo" type="button" style="min-height:50px;font-size:15px">Wapas asal photo lao</button>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">3</span> Mahol chuno</h2>
+      <div class="tiles env" id="envTiles">
+        <button class="tile on" type="button" data-env="studio"><span class="sw sw-studio"></span>Safed Studio<small>Listing ke liye</small></button>
+        <button class="tile" type="button" data-env="dukaan"><span class="sw sw-dukaan"></span>Dukaan<small>Shelf wala</small></button>
+        <button class="tile" type="button" data-env="kitchen"><span class="sw sw-kitchen"></span>Kitchen<small>Ghar jaisa</small></button>
+        <button class="tile" type="button" data-env="nature"><span class="sw sw-nature"></span>Nature<small>Bahar wala</small></button>
+        <button class="tile" type="button" data-env="eid"><span class="sw sw-eid"></span>Eid Special<small>Sale ke liye</small></button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">4</span> Size chuno</h2>
+      <div class="tiles" id="sizeTiles">
+        <button class="tile on" type="button" data-size="square"><span class="shape shape-sq"></span>Square<small>WhatsApp · Instagram</small></button>
+        <button class="tile" type="button" data-size="story"><span class="shape shape-tall"></span>Lamba<small>TikTok · Reels · Status</small></button>
+        <button class="tile" type="button" data-size="wide"><span class="shape shape-wide"></span>Chaura<small>Facebook post</small></button>
+      </div>
+      <div class="range-lab"><span>Product ka size</span><span id="scaleVal">100%</span></div>
+      <input type="range" id="scale" min="55" max="140" value="100" aria-label="Product ka size">
+      <div class="range-lab"><span>Roshni (brightness)</span><span id="briVal">100%</span></div>
+      <input type="range" id="bri" min="70" max="140" value="100" aria-label="Roshni">
+    </div>
+
+    <div class="card">
+      <h2><span class="num">5</span> Naam aur qeemat likho</h2>
+      <label class="fl" for="pName">Product ka naam</label>
+      <input type="text" id="pName" value="Steel Mug — Garam Thanda" maxlength="42">
+      <label class="fl" for="pPrice">Qeemat</label>
+      <input type="text" id="pPrice" value="Rs 1,499" maxlength="18">
+      <label class="fl" for="pShop">Dukaan ka naam</label>
+      <input type="text" id="pShop" value="Meri Dukaan" maxlength="34">
+      <div style="height:14px"></div>
+      <button class="big-btn btn-ghost" id="btnShare" type="button">💬 &nbsp;WhatsApp / Share Karo</button>
+    </div>
+
+    <div class="card" id="videoCard">
+      <h2><span class="num">▶</span> 10 second video</h2>
+      <p class="hint">Photo se chhoti si video banegi: product aayega, qeemat chamkegi, dukaan ka naam aayega. TikTok aur Status ke liye tayyar.</p>
+      <div style="height:12px"></div>
+      <button class="big-btn btn-coral" id="btnVideo" type="button">🎬 &nbsp;10 Second Video Banao</button>
+      <div class="progress" id="vProg"><i></i></div>
+      <div class="video-box" id="videoBox">
+        <video id="vPreview" controls playsinline loop></video>
+        <div style="height:10px"></div>
+        <a id="vDownload" class="big-btn btn-green" style="text-decoration:none" download="dukaanphoto-video.webm">⬇ &nbsp;Video Download Karo</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Saaf baat: kya asal hai, kya demo</h2>
+      <div style="height:12px"></div>
+      <div class="honest">
+        <div class="real">
+          <h3>✓ Ye sab asal chal raha hai</h3>
+          <ul>
+            <li>Apni photo lagana, background saaf karna</li>
+            <li>5 mahol, 3 size, qeemat aur naam</li>
+            <li>HD photo download aur share</li>
+            <li>10 second video banana aur download</li>
+            <li>Sab kaam phone ke andar, server kharcha zero</li>
+          </ul>
+        </div>
+        <div class="demo">
+          <h3>◐ Prototype ki had</h3>
+          <ul>
+            <li>Background safai abhi simple technology se hai, saada background par best chalti hai</li>
+            <li>Asal app me phone ki AI (ML Kit) har photo ko perfect kaategi, baal aur bareek kinare bhi</li>
+            <li>Demo mug aur perfume drawing hain, asal photo tumhari apni hogi</li>
+            <li>Premium AI mahol (asal jaisi jagah banana) monthly plan me aayega</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>DukaanPhoto AI — chhote seller ke liye, bare button, asaan zuban.<br>Product ko chhoona nahi, rang aur shape waisa hi, sirf aas paas saaf.</footer>
+</div>
+
+<div class="cam-overlay" id="camOverlay" hidden role="dialog" aria-modal="true" aria-label="Camera">
+  <video id="camVideo" autoplay playsinline muted></video>
+  <div class="cam-top">
+    <div class="cam-note" id="camNote">Camera ki ijazat do — phone poochhe to <b>Allow</b> dabao.</div>
+    <button class="cam-close" id="camClose" type="button">✕ Band Karo</button>
+  </div>
+  <div class="cam-msg" id="camMsg" hidden>
+    <p id="camMsgTxt"></p>
+    <button class="big-btn btn-coral" id="camFallback" type="button">📷 &nbsp;Doosra Tareeqa — Camera / Gallery Kholo</button>
+  </div>
+  <div class="cam-bottom">
+    <button class="cam-shutter" id="camShutter" type="button" disabled><span></span>Photo Kheencho</button>
+  </div>
+</div>
+
+<div class="actionbar">
+  <div class="actionbar-in">
+    <button class="big-btn btn-coral" id="btnDownload" type="button">⬇ &nbsp;HD Photo Download</button>
+    <button class="big-btn btn-green" id="btnVideo2" type="button">🎬 &nbsp;10s Video</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+var cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+var SIZES={square:[1080,1080],story:[1080,1920],wide:[1600,900]};
+var state={env:'studio',size:'square',scale:1,bri:1,offX:0,offY:0,before:false,
+  product:null,original:null,isDemo:true,bgRemoved:true,recording:false};
+var $=function(id){return document.getElementById(id)};
+function setStatus(html){$('status').innerHTML=html}
+function busy(on,txt){$('busy').classList.toggle('on',!!on);if(txt)$('busyTxt').textContent=txt}
+
+/* ---------------- demo products (drawn, transparent) ---------------- */
+function mkCanvas(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;return c}
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);
+  g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+
+function drawMug(){
+  var c=mkCanvas(720,980),g=c.getContext('2d');
+  // lid
+  var lid=g.createLinearGradient(210,0,510,0);
+  lid.addColorStop(0,'#3a4148');lid.addColorStop(.35,'#14181c');lid.addColorStop(.62,'#2c333a');lid.addColorStop(1,'#0c0f12');
+  g.fillStyle=lid;rr(g,222,60,276,120,34);g.fill();
+  g.fillStyle='rgba(255,255,255,.20)';rr(g,252,76,44,88,20);g.fill();
+  g.fillStyle='#0f766e';rr(g,222,168,276,26,10);g.fill();
+  // body
+  var body=g.createLinearGradient(190,0,530,0);
+  body.addColorStop(0,'#454e57');body.addColorStop(.28,'#171c21');body.addColorStop(.55,'#262d34');
+  body.addColorStop(.8,'#101418');body.addColorStop(1,'#05070a');
+  g.beginPath();g.moveTo(212,194);g.lineTo(508,194);g.lineTo(478,880);
+  g.quadraticCurveTo(474,928,424,928);g.lineTo(296,928);g.quadraticCurveTo(246,928,242,880);g.closePath();
+  g.fillStyle=body;g.fill();
+  // highlight streak
+  var hi=g.createLinearGradient(262,0,330,0);
+  hi.addColorStop(0,'rgba(255,255,255,0)');hi.addColorStop(.5,'rgba(255,255,255,.34)');hi.addColorStop(1,'rgba(255,255,255,0)');
+  g.fillStyle=hi;g.beginPath();g.moveTo(272,210);g.lineTo(332,210);g.lineTo(316,900);g.lineTo(272,900);g.closePath();g.fill();
+  // logo
+  g.beginPath();g.arc(360,470,86,0,7);g.fillStyle='#0f766e';g.fill();
+  g.lineWidth=5;g.strokeStyle='rgba(255,255,255,.75)';g.stroke();
+  g.fillStyle='#fff';g.font='800 62px Sora,sans-serif';g.textAlign='center';g.textBaseline='middle';
+  g.fillText('DP',360,474);
+  g.font='700 30px "Plus Jakarta Sans",sans-serif';g.fillStyle='rgba(255,255,255,.85)';
+  g.fillText('S T E E L   M U G',360,640);
+  g.font='600 20px "Plus Jakarta Sans",sans-serif';g.fillStyle='rgba(255,255,255,.55)';
+  g.fillText('12h garam · 24h thanda',360,688);
+  return c;
+}
+function drawPerfume(){
+  var c=mkCanvas(720,980),g=c.getContext('2d');
+  var gold=g.createLinearGradient(280,0,440,0);
+  gold.addColorStop(0,'#f6d488');gold.addColorStop(.4,'#c9932b');gold.addColorStop(.7,'#f2c14e');gold.addColorStop(1,'#9a6d17');
+  g.fillStyle=gold;rr(g,292,70,136,190,18);g.fill();
+  g.fillStyle='rgba(255,255,255,.35)';rr(g,312,86,26,158,12);g.fill();
+  g.fillStyle='#8a5f12';rr(g,322,258,76,54,8);g.fill();
+  var glass=g.createLinearGradient(170,0,550,0);
+  glass.addColorStop(0,'#f7c873');glass.addColorStop(.3,'#d98a2b');glass.addColorStop(.62,'#b86414');glass.addColorStop(1,'#7e4208');
+  g.fillStyle=glass;rr(g,178,312,364,600,44);g.fill();
+  var hi=g.createLinearGradient(210,0,280,0);
+  hi.addColorStop(0,'rgba(255,255,255,0)');hi.addColorStop(.5,'rgba(255,255,255,.45)');hi.addColorStop(1,'rgba(255,255,255,0)');
+  g.fillStyle=hi;rr(g,214,340,58,540,28);g.fill();
+  g.fillStyle='#fdf6e7';rr(g,248,470,224,250,14);g.fill();
+  g.strokeStyle='#c9932b';g.lineWidth=3;rr(g,262,484,196,222,10);g.stroke();
+  g.fillStyle='#7e4208';g.textAlign='center';
+  g.font='800 58px Sora,sans-serif';g.fillText('NOOR',360,575);
+  g.font='700 27px "Plus Jakarta Sans",sans-serif';g.fillStyle='#a86a1c';
+  g.fillText('P E R F U M E',360,622);
+  g.font='600 24px "Plus Jakarta Sans",sans-serif';
+  g.fillText('100 ml · lambi khushbu',360,668);
+  return c;
+}
+
+/* ---------------- scenes ---------------- */
+function grad(g,x0,y0,x1,y1,stops){var gr=g.createLinearGradient(x0,y0,x1,y1);
+  stops.forEach(function(s){gr.addColorStop(s[0],s[1])});return gr}
+function ellipse(g,cx,cy,rx,ry,fill){g.beginPath();g.ellipse(cx,cy,rx,ry,0,0,7);g.fillStyle=fill;g.fill()}
+
+function sceneStudio(g,W,H){
+  g.fillStyle=grad(g,0,0,0,H,[[0,'#ffffff'],[.62,'#eef1ee'],[1,'#d9e0da']]);g.fillRect(0,0,W,H);
+  ellipse(g,W/2,H*.30,W*.42,H*.34,'rgba(15,118,110,.07)');
+  g.fillStyle=grad(g,0,H*.74,0,H,[[0,'#e3e9e4'],[1,'#c3cec6']]);g.fillRect(0,H*.74,W,H*.26);
+  ellipse(g,W/2,H*.845,W*.30,H*.045,'rgba(255,255,255,.75)');
+}
+function sceneDukaan(g,W,H){
+  g.fillStyle=grad(g,0,0,0,H,[[0,'#f7e3bd'],[.7,'#eecfa0'],[1,'#e2b57e']]);g.fillRect(0,0,W,H);
+  var shelfY=[.20,.40,.58];
+  shelfY.forEach(function(sy,si){
+    var y=H*sy;
+    for(var i=0;i<7;i++){
+      var bw=W*.085,bh=H*(.085+((i*37+si*13)%3)*.018),x=W*.06+i*W*.135;
+      var cols=['#c96f4a','#7d9b76','#4a7d8c','#d9a441','#a85751','#6b7fa3','#8c6d4f'];
+      g.fillStyle=cols[(i+si*2)%7];rr(g,x,y-bh,bw,bh,7);g.fill();
+      g.fillStyle='rgba(255,255,255,.28)';g.fillRect(x+6,y-bh+8,bw-12,7);
+    }
+    g.fillStyle='#7c4525';rr(g,W*.035,y,W*.93,H*.018,6);g.fill();
+    g.fillStyle='rgba(0,0,0,.15)';g.fillRect(W*.035,y+H*.018,W*.93,5);
+  });
+  // string lights
+  g.strokeStyle='rgba(124,69,37,.6)';g.lineWidth=3;g.beginPath();
+  g.moveTo(0,H*.045);g.quadraticCurveTo(W/2,H*.115,W,H*.045);g.stroke();
+  for(var i=0;i<=10;i++){var t=i/10,x=t*W,y=H*.045+Math.sin(t*Math.PI)*H*.052;
+    var rg=g.createRadialGradient(x,y+16,2,x,y+16,30);
+    rg.addColorStop(0,'rgba(255,214,120,.95)');rg.addColorStop(1,'rgba(255,214,120,0)');
+    g.fillStyle=rg;g.beginPath();g.arc(x,y+16,30,0,7);g.fill();
+    g.fillStyle='#ffd678';g.beginPath();g.arc(x,y+16,7,0,7);g.fill();}
+  // counter
+  g.fillStyle=grad(g,0,H*.76,0,H,[[0,'#a8683a'],[1,'#7c4525']]);g.fillRect(0,H*.76,W,H*.24);
+  g.fillStyle='rgba(255,255,255,.16)';g.fillRect(0,H*.76,W,7);
+  for(var j=1;j<6;j++){g.fillStyle='rgba(0,0,0,.14)';g.fillRect(0,H*.76+j*H*.04,W,3)}
+}
+function sceneKitchen(g,W,H){
+  g.fillStyle='#e6f2ec';g.fillRect(0,0,W,H);
+  var tw=W/9,th=tw*.62;
+  for(var r=0;r*th<H*.76;r++)for(var cI=0;cI<9;cI++){
+    g.fillStyle=(r+cI)%2?'#dcefe6':'#eef7f2';
+    g.fillRect(cI*tw+2,r*th+2,tw-4,th-4);
+  }
+  var win=g.createRadialGradient(W*.82,H*.16,10,W*.82,H*.16,W*.55);
+  win.addColorStop(0,'rgba(255,246,200,.85)');win.addColorStop(1,'rgba(255,246,200,0)');
+  g.fillStyle=win;g.fillRect(0,0,W,H*.8);
+  // plant
+  g.strokeStyle='#3e7d4e';g.lineWidth=6;g.lineCap='round';
+  for(var i=-2;i<=2;i++){g.beginPath();g.moveTo(W*.10,H*.76);
+    g.quadraticCurveTo(W*.10+i*W*.035,H*.63,W*.10+i*W*.055,H*.545-Math.abs(i)*-8);g.stroke();
+    ellipse(g,W*.10+i*W*.055,H*.54,W*.026,H*.02,'#57a94e');}
+  g.fillStyle='#c96f4a';g.beginPath();g.moveTo(W*.055,H*.76);g.lineTo(W*.145,H*.76);
+  g.lineTo(W*.132,H*.845);g.lineTo(W*.068,H*.845);g.closePath();g.fill();
+  // counter
+  g.fillStyle=grad(g,0,H*.76,0,H,[[0,'#fbf8f1'],[1,'#ddd4c0']]);g.fillRect(0,H*.76,W,H*.24);
+  g.strokeStyle='rgba(150,140,115,.35)';g.lineWidth=2;
+  for(var k=0;k<5;k++){g.beginPath();g.moveTo(0,H*(.80+k*.045));
+    g.bezierCurveTo(W*.3,H*(.79+k*.045),W*.6,H*(.82+k*.045),W,H*(.80+k*.045));g.stroke()}
+}
+function sceneNature(g,W,H,t){
+  g.fillStyle=grad(g,0,0,0,H,[[0,'#7ec8f2'],[.55,'#cdeffd'],[1,'#eafbe7']]);g.fillRect(0,0,W,H);
+  var sun=g.createRadialGradient(W*.84,H*.15,8,W*.84,H*.15,W*.34);
+  sun.addColorStop(0,'rgba(255,224,102,.95)');sun.addColorStop(1,'rgba(255,224,102,0)');
+  g.fillStyle=sun;g.fillRect(0,0,W,H*.7);
+  g.fillStyle='#ffd94d';g.beginPath();g.arc(W*.84,H*.15,W*.045,0,7);g.fill();
+  g.fillStyle='rgba(255,255,255,.92)';
+  [[.18,.14,1],[.55,.09,.7],[.34,.24,.55]].forEach(function(cl){
+    var cx=W*cl[0]+Math.sin(t*.0002+cl[0]*9)*8,cy=H*cl[1],s=cl[2]*W*.05;
+    ellipse(g,cx,cy,s*1.5,s*.55,'rgba(255,255,255,.92)');
+    ellipse(g,cx-s*.8,cy+s*.18,s,s*.42,'rgba(255,255,255,.92)');
+    ellipse(g,cx+s*.85,cy+s*.15,s*1.05,s*.45,'rgba(255,255,255,.92)');});
+  ellipse(g,W*.12,H*.86,W*.62,H*.30,'#8fce7a');
+  ellipse(g,W*.95,H*.90,W*.60,H*.32,'#6fbc5c');
+  g.fillStyle=grad(g,0,H*.74,0,H,[[0,'#5cab4c'],[1,'#3e8a34']]);
+  g.beginPath();g.moveTo(0,H*.80);g.quadraticCurveTo(W/2,H*.70,W,H*.80);g.lineTo(W,H);g.lineTo(0,H);g.closePath();g.fill();
+  // tree
+  g.fillStyle='#7c4a26';rr(g,W*.075,H*.52,W*.028,H*.30,10);g.fill();
+  [[.09,.44,.085],[.045,.50,.06],[.14,.50,.062]].forEach(function(b){
+    g.beginPath();g.arc(W*b[0],H*b[1],W*b[2],0,7);g.fillStyle='#3e8a34';g.fill();});
+  // flowers
+  var cols=['#ff7a9c','#ffd94d','#ffffff','#ff9c5a'];
+  for(var i=0;i<46;i++){var fx=((i*173)%100)/100*W,fy=H*.84+((i*97)%100)/100*H*.14;
+    g.fillStyle=cols[i%4];g.beginPath();g.arc(fx,fy,4.5,0,7);g.fill();}
+}
+function lantern(g,x,y,s,sway){
+  g.save();g.translate(x,y);g.rotate(sway);
+  g.strokeStyle='rgba(242,179,61,.8)';g.lineWidth=3;
+  g.beginPath();g.moveTo(0,-s*2.6);g.lineTo(0,0);g.stroke();
+  var gl=g.createRadialGradient(0,s*.55,4,0,s*.55,s*1.5);
+  gl.addColorStop(0,'rgba(255,205,90,.55)');gl.addColorStop(1,'rgba(255,205,90,0)');
+  g.fillStyle=gl;g.beginPath();g.arc(0,s*.55,s*1.5,0,7);g.fill();
+  g.fillStyle='#f2b33d';rr(g,-s*.34,-s*.12,s*.68,s*.2,5);g.fill();
+  g.beginPath();g.moveTo(-s*.3,s*.08);g.lineTo(s*.3,s*.08);g.lineTo(s*.44,s*.55);
+  g.lineTo(s*.3,s*1.02);g.lineTo(-s*.3,s*1.02);g.lineTo(-s*.44,s*.55);g.closePath();
+  g.fillStyle=grad(g,-s*.44,0,s*.44,0,[[0,'#ffe1a0'],[.5,'#ffb63d'],[1,'#e08a14']]);g.fill();
+  g.strokeStyle='rgba(122,74,10,.55)';g.lineWidth=2.5;
+  [-.22,0,.22].forEach(function(o){g.beginPath();g.moveTo(s*o,s*.1);g.lineTo(s*o*1.4,s*.55);g.lineTo(s*o,s*1.0);g.stroke()});
+  g.fillStyle='#f2b33d';rr(g,-s*.3,s*1.02,s*.6,s*.16,5);g.fill();
+  g.restore();
+}
+function sceneEid(g,W,H,t){
+  g.fillStyle=grad(g,0,0,0,H,[[0,'#0d5c40'],[.6,'#0b3d2e'],[1,'#06231a']]);g.fillRect(0,0,W,H);
+  // stars
+  for(var i=0;i<70;i++){var sx=((i*211)%100)/100*W,sy=((i*131)%62)/100*H;
+    g.fillStyle='rgba(255,230,160,'+(0.35+((i*7)%10)/16)+')';
+    g.beginPath();g.arc(sx,sy,i%5?2:3.4,0,7);g.fill();}
+  // crescent
+  g.save();g.translate(W*.845,H*.135);
+  g.fillStyle='#f6c453';g.beginPath();g.arc(0,0,W*.042,0,7);g.fill();
+  g.fillStyle='#0c5138';
+  g.beginPath();g.arc(W*.02,-W*.012,W*.037,0,7);g.fill();g.restore();
+  // arch
+  var aw=W*.66,ah=H*.72,ax=(W-aw)/2,ay=H*.14;
+  g.beginPath();
+  g.moveTo(ax,ay+ah);g.lineTo(ax,ay+ah*.34);
+  g.quadraticCurveTo(ax,ay,ax+aw/2,ay);
+  g.quadraticCurveTo(ax+aw,ay,ax+aw,ay+ah*.34);
+  g.lineTo(ax+aw,ay+ah);g.closePath();
+  g.fillStyle='rgba(255,255,255,.06)';g.fill();
+  g.lineWidth=Math.max(4,W*.006);g.strokeStyle='#f2b33d';g.stroke();
+  g.lineWidth=2;g.strokeStyle='rgba(242,179,61,.45)';
+  g.beginPath();
+  var m=W*.022;
+  g.moveTo(ax+m,ay+ah);g.lineTo(ax+m,ay+ah*.35);
+  g.quadraticCurveTo(ax+m,ay+m,ax+aw/2,ay+m);
+  g.quadraticCurveTo(ax+aw-m,ay+m,ax+aw-m,ay+ah*.35);
+  g.lineTo(ax+aw-m,ay+ah);g.stroke();
+  lantern(g,W*.13,H*.20,W*.055,Math.sin(t*.0012)*.05);
+  lantern(g,W*.87,H*.30,W*.042,Math.sin(t*.0012+2)*.06);
+  lantern(g,W*.20,H*.40,W*.034,Math.sin(t*.0012+4)*.05);
+  // floor
+  g.fillStyle=grad(g,0,H*.82,0,H,[[0,'#0a4a34'],[1,'#052018']]);g.fillRect(0,H*.82,W,H*.18);
+  g.strokeStyle='rgba(242,179,61,.35)';g.lineWidth=2;
+  for(var j=0;j<4;j++){g.beginPath();g.moveTo(0,H*(.855+j*.04));g.lineTo(W,H*(.855+j*.04));g.stroke()}
+  ellipse(g,W/2,H*.865,W*.30,H*.04,'rgba(242,179,61,.20)');
+}
+var SCENES={studio:sceneStudio,dukaan:sceneDukaan,kitchen:sceneKitchen,nature:sceneNature,eid:sceneEid};
+/* ---------------- render ---------------- */
+function fitFont(g,text,maxW,base,weight,family){
+  var s=base;g.font=weight+' '+s+'px '+family;
+  while(g.measureText(text).width>maxW&&s>14){s-=2;g.font=weight+' '+s+'px '+family}
+  return s;
+}
+function pill(g,cx,cy,text,fs,bg,fg,padX){
+  g.font='800 '+fs+'px "Plus Jakarta Sans",sans-serif';
+  var w=g.measureText(text).width+padX*2,h=fs*1.85;
+  g.save();g.shadowColor='rgba(0,0,0,.25)';g.shadowBlur=18;g.shadowOffsetY=6;
+  g.fillStyle=bg;rr(g,cx-w/2,cy-h/2,w,h,h/2);g.fill();g.restore();
+  g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(text,cx,cy+2);
+  return w;
+}
+function render(anim){
+  anim=anim||{zoom:1,nameA:1,priceS:1,shopA:1,ctaA:0,t:0};
+  var W=cv.width,H=cv.height,g=ctx;
+  g.clearRect(0,0,W,H);
+  if(state.before&&state.original){
+    var o=state.original,s=Math.max(W/o.width,H/o.height);
+    g.drawImage(o,(W-o.width*s)/2,(H-o.height*s)/2,o.width*s,o.height*s);
+    pill(g,W/2,H*.07,'PEHLE — asal photo',Math.round(W*.032),'rgba(7,42,31,.88)','#fff',W*.035);
+    return;
+  }
+  SCENES[state.env](g,W,H,anim.t||0);
+  var wide=state.size==='wide',story=state.size==='story';
+  // product
+  if(state.product){
+    var p=state.product;
+    var targetH=H*(wide?.76:story?.50:.62)*state.scale*anim.zoom;
+    var targetW=targetH*p.width/p.height;
+    var maxW=W*(wide?.44:.82);
+    if(targetW>maxW){targetW=maxW;targetH=targetW*p.height/p.width}
+    var cx=(wide?W*.705:W/2)+state.offX*W;
+    var baseY=H*(wide?.90:story?.80:.845)+state.offY*H;
+    // shadow
+    var sh=g.createRadialGradient(cx,baseY,8,cx,baseY,targetW*.52);
+    sh.addColorStop(0,'rgba(0,0,0,.34)');sh.addColorStop(1,'rgba(0,0,0,0)');
+    g.save();g.translate(cx,baseY);g.scale(1,.16);g.translate(-cx,-baseY);
+    g.fillStyle=sh;g.beginPath();g.arc(cx,baseY,targetW*.52,0,7);g.fill();g.restore();
+    g.save();
+    try{g.filter='brightness('+state.bri+') saturate(1.06)'}catch(e){}
+    g.drawImage(p,cx-targetW/2,baseY-targetH,targetW,targetH);
+    g.restore();
+    state._box={x:cx-targetW/2,y:baseY-targetH,w:targetW,h:targetH};
+  }
+  var name=$('pName').value.trim(),price=$('pPrice').value.trim(),shop=$('pShop').value.trim();
+  // product name
+  if(name&&anim.nameA>0){
+    g.save();g.globalAlpha=anim.nameA;
+    if(wide){
+      g.textAlign='left';g.textBaseline='middle';
+      var fs=fitFont(g,name,W*.42,86,'800','Sora,sans-serif');
+      var dark=(state.env==='eid');
+      g.fillStyle=dark?'#ffffff':'#10231c';
+      // wrap to two lines if long
+      var words=name.split(' '),lines=[],cur='';
+      words.forEach(function(wd){if(g.measureText(cur+' '+wd).width>W*.42&&cur){lines.push(cur);cur=wd}else cur=cur?cur+' '+wd:wd});
+      if(cur)lines.push(cur);
+      lines.slice(0,3).forEach(function(ln,i){g.fillText(ln,W*.055,H*.30+i*fs*1.18)});
+      g.fillStyle='#ff5a3c';rr(g,W*.058,H*.30+lines.slice(0,3).length*fs*1.18+8,W*.09,10,5);g.fill();
+    }else{
+      var fs2=fitFont(g,name,W*.80,story?64:58,'800','Sora,sans-serif');
+      pill(g,W/2,H*(story?.085:.075),name,fs2,'rgba(7,42,31,.90)','#ffffff',W*.04);
+    }
+    g.restore();
+  }
+  // Eid greeting
+  if(state.env==='eid'&&!wide){
+    g.save();g.fillStyle='#f6c453';g.textAlign='center';g.textBaseline='middle';
+    g.font='800 '+Math.round(W*.045)+'px Sora,sans-serif';
+    g.fillText('✦ Eid Mubarak ✦',W/2,H*(story?.155:.145));g.restore();
+  }
+  // price badge
+  if(price&&anim.priceS>0.01){
+    g.save();
+    var bx=wide?W*.30:W*.815,by=wide?H*.70:(story?H*.235:H*.205);
+    g.translate(bx,by);g.rotate(-.10);g.scale(anim.priceS,anim.priceS);
+    var pfs=fitFont(g,price,W*.30,wide?64:66,'800','Sora,sans-serif');
+    var pw=g.measureText(price).width+W*.075,ph=pfs*1.9;
+    g.shadowColor='rgba(230,62,34,.45)';g.shadowBlur=26;g.shadowOffsetY=10;
+    g.fillStyle=grad(g,-pw/2,-ph/2,pw/2,ph/2,[[0,'#ff7a4d'],[1,'#e63e22']]);
+    rr(g,-pw/2,-ph/2,pw,ph,ph/2);g.fill();
+    g.shadowColor='transparent';
+    g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=3;g.setLineDash([9,7]);
+    rr(g,-pw/2+8,-ph/2+8,pw-16,ph-16,(ph-16)/2);g.stroke();g.setLineDash([]);
+    g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';
+    g.fillText(price,0,3);
+    g.restore();
+  }
+  // shop name / CTA
+  if(anim.ctaA>0){
+    g.save();g.globalAlpha=anim.ctaA;
+    pill(g,wide?W*.24:W/2,H*(story?.925:.935),'💬  Order karne ke liye message karein',
+      Math.round(W*(wide?.030:.034)),'#ff5a3c','#ffffff',W*.04);
+    g.restore();
+  }else if(shop&&anim.shopA>0){
+    g.save();g.globalAlpha=anim.shopA;
+    pill(g,wide?W*.24:W/2,H*(story?.935:.94),'🛍  '+shop,
+      Math.round(W*(wide?.032:.036)),'rgba(255,255,255,.95)','#0b3d2e',W*.04);
+    g.restore();
+  }
+  // watermark
+  g.save();g.fillStyle=state.env==='eid'?'rgba(255,255,255,.55)':'rgba(16,35,28,.45)';
+  g.font='700 '+Math.round(W*.020)+'px "Plus Jakarta Sans",sans-serif';
+  g.textAlign='right';g.textBaseline='bottom';
+  g.fillText('DukaanPhoto AI',W-16,H-12);g.restore();
+}
+
+/* ---------------- background removal (real, on-device) ---------------- */
+function cloneCanvas(src){var c=mkCanvas(src.width,src.height);c.getContext('2d').drawImage(src,0,0);return c}
+function cropTransparent(src){
+  var g=src.getContext('2d'),d=g.getImageData(0,0,src.width,src.height).data;
+  var minX=src.width,minY=src.height,maxX=-1,maxY=-1;
+  for(var y=0;y<src.height;y++)for(var x=0;x<src.width;x++){
+    if(d[(y*src.width+x)*4+3]>12){
+      if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y;
+    }
+  }
+  if(maxX<0)return src;
+  var pad=6;
+  minX=Math.max(0,minX-pad);minY=Math.max(0,minY-pad);
+  maxX=Math.min(src.width-1,maxX+pad);maxY=Math.min(src.height-1,maxY+pad);
+  var c=mkCanvas(maxX-minX+1,maxY-minY+1);
+  c.getContext('2d').drawImage(src,minX,minY,c.width,c.height,0,0,c.width,c.height);
+  return c;
+}
+function removeBackground(tol){
+  var src=state.original;if(!src)return 0;
+  var work=cloneCanvas(src),g=work.getContext('2d');
+  var W=work.width,H=work.height,img=g.getImageData(0,0,W,H),d=img.data;
+  // sample 4 corner colours
+  function cornerAvg(cx,cy){
+    var r=0,gg=0,b=0,n=0,s=12;
+    for(var y=cy;y<Math.min(H,cy+s);y++)for(var x=cx;x<Math.min(W,cx+s);x++){
+      var i=(y*W+x)*4;r+=d[i];gg+=d[i+1];b+=d[i+2];n++;}
+    return[r/n,gg/n,b/n];
+  }
+  var seeds=[cornerAvg(0,0),cornerAvg(W-12,0),cornerAvg(0,H-12),cornerAvg(W-12,H-12)];
+  function dist(i){
+    var best=1e9;
+    for(var k=0;k<4;k++){
+      var dr=d[i]-seeds[k][0],dg=d[i+1]-seeds[k][1],db=d[i+2]-seeds[k][2];
+      var v=Math.sqrt(dr*dr+dg*dg+db*db);if(v<best)best=v;
+    }
+    return best;
+  }
+  var thr=tol*2.4,visited=new Uint8Array(W*H),stack=[];
+  function push(x,y){var p=y*W+x;if(!visited[p]){visited[p]=1;stack.push(p)}}
+  for(var x=0;x<W;x++){push(x,0);push(x,H-1)}
+  for(var y=0;y<H;y++){push(0,y);push(W-1,y)}
+  var removed=0;
+  while(stack.length){
+    var p=stack.pop(),i=p*4,dd=dist(i);
+    if(dd>thr)continue;
+    // feather edge
+    d[i+3]=dd<thr*.62?0:Math.round(255*(dd-thr*.62)/(thr*.38));
+    if(d[i+3]<128)removed++;
+    var px=p%W,py=(p/W)|0;
+    if(px>0)push(px-1,py);if(px<W-1)push(px+1,py);
+    if(py>0)push(px,py-1);if(py<H-1)push(px,py+1);
+  }
+  g.putImageData(img,0,0);
+  state.product=cropTransparent(work);
+  state.bgRemoved=true;
+  return Math.round(removed/(W*H)*100);
+}
+function runRemoval(auto){
+  if(state.isDemo){
+    setStatus('<b>Demo product pehle se saaf hai.</b> Apni photo lagao, phir ye button us ka background saaf karega.');
+    return;
+  }
+  busy(true,'Background saaf ho raha hai…');
+  setTimeout(function(){
+    var pct=removeBackground(+$('tol').value);
+    busy(false);state.before=false;syncBefore();render();
+    if(pct<4)setStatus('<b>Background zyada nahi hata.</b> Safai ki taqat barha kar dobara try karo, ya saada background wali photo lo.');
+    else if(pct>92)setStatus('<b>Zyada safai ho gayi lagti hai.</b> Taqat kam karke dobara karo taake product na kate.');
+    else setStatus('<b>Ho gaya!</b> Background saaf ho gaya ('+pct+'% hissa hata). Ab mahol aur size chuno.');
+  },60);
+}
+
+/* ---------------- photo loading ---------------- */
+function setDemo(kind){
+  var c=cropTransparent(kind==='perfume'?drawPerfume():drawMug());
+  state.product=c;state.original=c;state.isDemo=true;state.bgRemoved=true;
+  state.offX=0;state.offY=0;state.before=false;syncBefore();
+  if(kind==='perfume'){$('pName').value='Noor Perfume — 100ml';$('pPrice').value='Rs 2,999';}
+  else{$('pName').value='Steel Mug — Garam Thanda';$('pPrice').value='Rs 1,499';}
+  setStatus('<b>Demo '+(kind==='perfume'?'perfume':'mug')+' tayyar hai.</b> Mahol badlo, size badlo, video banao — ya apni asal photo lagao.');
+  render();
+}
+$('demoMug').addEventListener('click',function(){setDemo('mug')});
+$('demoPerfume').addEventListener('click',function(){setDemo('perfume')});
+$('btnGallery').addEventListener('click',function(){$('fileGallery').click()});
+function loadPhotoCanvas(c){
+  state.original=c;state.product=cloneCanvas(c);state.isDemo=false;state.bgRemoved=false;
+  state.offX=0;state.offY=0;state.before=false;syncBefore();render();
+  busy(false);
+  setStatus('<b>Photo lag gayi.</b> Background khud saaf kar raha hoon…');
+  setTimeout(function(){runRemoval(true)},350);
+}
+function onPhotoChosen(e){
+  var f=e.target.files&&e.target.files[0];if(!f)return;
+  closeCamera();
+  busy(true,'Photo aa rahi hai…');
+  var url=URL.createObjectURL(f),im=new Image();
+  im.onload=function(){
+    var max=1400,s=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));
+    var c=mkCanvas(Math.round(im.naturalWidth*s),Math.round(im.naturalHeight*s));
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    URL.revokeObjectURL(url);
+    loadPhotoCanvas(c);
+  };
+  im.onerror=function(){busy(false);
+    setStatus('<b>Ye photo nahi khuli.</b> JPG ya PNG photo try karo.');};
+  im.src=url;
+  e.target.value='';
+}
+$('fileCamera').addEventListener('change',onPhotoChosen);
+$('fileGallery').addEventListener('change',onPhotoChosen);
+/* ---------------- live camera (page ke andar) ---------------- */
+var camStream=null,camOpening=false;
+function stopCamera(){
+  if(camStream){camStream.getTracks().forEach(function(t){t.stop()});camStream=null}
+  $('camVideo').srcObject=null;
+}
+function closeCamera(){
+  stopCamera();camOpening=false;
+  $('camOverlay').hidden=true;
+  $('camShutter').disabled=true;
+}
+function camError(msg){
+  stopCamera();camOpening=false;
+  $('camShutter').disabled=true;
+  $('camNote').textContent='Camera yahan nahi khula.';
+  $('camMsgTxt').textContent=msg;
+  $('camMsg').hidden=false;
+  setStatus('<b>Camera nahi khula.</b> '+msg);
+  /* purana capture wala fallback chalao: camera/gallery chooser khulega.
+     Agar chooser na khule to overlay par wahi button bara sa maujood hai. */
+  setTimeout(function(){if(!$('camOverlay').hidden)$('fileCamera').click()},900);
+}
+function openCamera(){
+  if(camOpening)return;
+  camOpening=true;
+  $('camOverlay').hidden=false;
+  $('camMsg').hidden=true;
+  $('camShutter').disabled=true;
+  $('camNote').innerHTML='Camera ki ijazat do — phone poochhe to <b>Allow</b> dabao.';
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    camError('Is app ke andar live camera ki sahulat nahi mili. Neeche wala doosra tareeqa dabao, wahan se phone ka camera ya gallery khul jayegi.');
+    return;
+  }
+  /* ijazat wali line pehle dikhe, phir camera maango */
+  setTimeout(function(){
+    if($('camOverlay').hidden){camOpening=false;return}
+    var req={video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false};
+    navigator.mediaDevices.getUserMedia(req).then(function(stream){
+      camOpening=false;
+      if($('camOverlay').hidden){stream.getTracks().forEach(function(t){t.stop()});return}
+      camStream=stream;
+      var v=$('camVideo');v.srcObject=stream;
+      var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
+      $('camNote').textContent='Product ko frame ke beech me rakho. Saada background par safai sab se achi hogi.';
+      $('camShutter').disabled=false;
+    }).catch(function(err){
+      /* peeche wala camera na mile to jo camera hai wahi kholo */
+      if(err&&(err.name==='OverconstrainedError'||err.name==='NotFoundError'||err.name==='NotReadableError')){
+        navigator.mediaDevices.getUserMedia({video:true,audio:false}).then(function(stream){
+          camOpening=false;
+          if($('camOverlay').hidden){stream.getTracks().forEach(function(t){t.stop()});return}
+          camStream=stream;
+          var v=$('camVideo');v.srcObject=stream;
+          var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
+          $('camNote').textContent='Product ko frame ke beech me rakho. Saada background par safai sab se achi hogi.';
+          $('camShutter').disabled=false;
+        }).catch(function(){camError('Phone ka camera nahi khula. Neeche wala doosra tareeqa dabao, wahan se camera ya gallery khul jayegi.')});
+        return;
+      }
+      if(err&&err.name==='NotAllowedError'){
+        camError('Camera ki ijazat nahi mili. Dobara try karke Allow dabao, ya phone ki setting me is app ko camera ki ijazat do. Tab tak neeche wala doosra tareeqa use karo.');
+      }else{
+        camError('Phone ka camera yahan nahi khula, app ne roka hoga. Neeche wala doosra tareeqa dabao, wahan se camera ya gallery khul jayegi.');
+      }
+    });
+  },550);
+}
+$('btnCamera').addEventListener('click',openCamera);
+$('camClose').addEventListener('click',function(){
+  closeCamera();
+  setStatus('Camera band kar diya. Dobara kholne ke liye upar wala camera button dabao.');
+});
+$('camFallback').addEventListener('click',function(){$('fileCamera').click()});
+$('camShutter').addEventListener('click',function(){
+  var v=$('camVideo');
+  if(!v.videoWidth||!v.videoHeight)return;
+  var max=1400,s=Math.min(1,max/Math.max(v.videoWidth,v.videoHeight));
+  var c=mkCanvas(Math.round(v.videoWidth*s),Math.round(v.videoHeight*s));
+  c.getContext('2d').drawImage(v,0,0,c.width,c.height);
+  closeCamera();
+  busy(true,'Photo aa rahi hai…');
+  loadPhotoCanvas(c);
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&!$('camOverlay').hidden)closeCamera();
+});
+$('btnRemove').addEventListener('click',function(){runRemoval(false)});
+$('btnUndo').addEventListener('click',function(){
+  if(state.original){state.product=cloneCanvas(state.original);state.bgRemoved=false;
+    state.offX=0;state.offY=0;render();
+    setStatus('Asal photo wapas aa gayi. Dobara saaf karne ke liye upar wala button dabao.');}
+});
+var tolTimer=null;
+$('tol').addEventListener('input',function(){
+  $('tolVal').textContent=this.value;
+  if(state.isDemo||!state.bgRemoved)return;
+  clearTimeout(tolTimer);
+  tolTimer=setTimeout(function(){removeBackground(+$('tol').value);render()},220);
+});
+
+/* ---------------- choices ---------------- */
+function tileGroup(id,attr,fn){
+  $(id).addEventListener('click',function(e){
+    var b=e.target.closest('.tile');if(!b)return;
+    Array.prototype.forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});
+    fn(b.dataset[attr]);
+  });
+}
+tileGroup('envTiles','env',function(v){state.env=v;render()});
+tileGroup('sizeTiles','size',function(v){
+  state.size=v;cv.width=SIZES[v][0];cv.height=SIZES[v][1];render();
+  var msg={square:'<b>Square size:</b> WhatsApp aur Instagram ke liye best.',
+    story:'<b>Lamba size:</b> TikTok, Reels aur Status ke liye best.',
+    wide:'<b>Chaura size:</b> Facebook post ke liye best.'};
+  setStatus(msg[v]);
+});
+$('scale').addEventListener('input',function(){
+  state.scale=this.value/100;$('scaleVal').textContent=this.value+'%';render();});
+$('bri').addEventListener('input',function(){
+  state.bri=this.value/100;$('briVal').textContent=this.value+'%';render();});
+['pName','pPrice','pShop'].forEach(function(id){
+  $(id).addEventListener('input',function(){render()});});
+
+/* before / after */
+function syncBefore(){
+  $('btnBefore').classList.toggle('on',state.before);
+  $('btnAfter').classList.toggle('on',!state.before);
+  $('liveBadge').textContent=state.before?'PEHLE':'LIVE PREVIEW';
+}
+$('btnBefore').addEventListener('click',function(){
+  if(state.isDemo){setStatus('<b>Demo product ka pehle wala background hai hi nahi.</b> Apni photo lagao to pehle/baad dono dikhenge.');return}
+  state.before=true;syncBefore();render();});
+$('btnAfter').addEventListener('click',function(){state.before=false;syncBefore();render()});
+
+/* drag product */
+var drag=null;
+cv.addEventListener('pointerdown',function(e){
+  if(state.before||state.recording)return;
+  drag={x:e.clientX,y:e.clientY,ox:state.offX,oy:state.offY};
+  cv.setPointerCapture(e.pointerId);
+});
+cv.addEventListener('pointermove',function(e){
+  if(!drag)return;
+  var r=cv.getBoundingClientRect();
+  state.offX=Math.max(-.4,Math.min(.4,drag.ox+(e.clientX-drag.x)/r.width));
+  state.offY=Math.max(-.35,Math.min(.25,drag.oy+(e.clientY-drag.y)/r.height));
+  render();
+});
+['pointerup','pointercancel'].forEach(function(ev){
+  cv.addEventListener(ev,function(){drag=null})});
+
+/* ---------------- download & share ---------------- */
+function fileName(ext){return 'dukaanphoto-'+state.env+'-'+state.size+'.'+ext}
+$('btnDownload').addEventListener('click',function(){
+  state.before=false;syncBefore();render();
+  cv.toBlob(function(b){
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(b);a.download=fileName('png');a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+    setStatus('<b>HD photo download ho gayi</b> ('+cv.width+'×'+cv.height+'). Ab WhatsApp ya Facebook par lagao.');
+  },'image/png');
+});
+$('btnShare').addEventListener('click',function(){
+  state.before=false;syncBefore();render();
+  cv.toBlob(function(b){
+    var f=new File([b],fileName('png'),{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){
+      navigator.share({files:[f],title:$('pName').value,
+        text:$('pName').value+' — '+$('pPrice').value+' · '+$('pShop').value})
+        .catch(function(){});
+    }else{
+      var a=document.createElement('a');
+      a.href=URL.createObjectURL(b);a.download=fileName('png');a.click();
+      setStatus('<b>Share yahan nahi chala, photo download kar di hai.</b> Gallery se WhatsApp par bhej do.');
+    }
+  },'image/png');
+});
+
+/* ---------------- 10 second video (real) ---------------- */
+function ease(t){return 1-Math.pow(1-t,3)}
+function clamp01(t){return Math.max(0,Math.min(1,t))}
+function makeVideo(){
+  if(state.recording)return;
+  if(!window.MediaRecorder||!cv.captureStream){
+    setStatus('<b>Is browser me video nahi ban sakti.</b> Chrome me kholo, wahan chalegi. Photo download phir bhi chal raha hai.');
+    return;
+  }
+  state.before=false;syncBefore();
+  $('videoCard').scrollIntoView({behavior:'smooth',block:'center'});
+  var mimes=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'];
+  var mime=mimes.filter(function(m){return MediaRecorder.isTypeSupported(m)})[0]||'';
+  var stream=cv.captureStream(30);
+  var rec;
+  try{rec=new MediaRecorder(stream,{mimeType:mime||undefined,videoBitsPerSecond:9000000})}
+  catch(e){rec=new MediaRecorder(stream)}
+  var chunks=[];
+  rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
+  rec.onstop=function(){
+    state.recording=false;
+    $('vProg').classList.remove('on');
+    $('btnVideo').disabled=false;$('btnVideo2').disabled=false;
+    $('btnVideo').innerHTML='🎬 &nbsp;10 Second Video Banao';
+    var type=rec.mimeType||mime||'video/webm';
+    var blob=new Blob(chunks,{type:type});
+    var url=URL.createObjectURL(blob);
+    $('vPreview').src=url;
+    var ext=type.indexOf('mp4')>-1?'mp4':'webm';
+    var dl=$('vDownload');dl.href=url;dl.download='dukaanphoto-video.'+ext;
+    $('videoBox').classList.add('on');
+    render();
+    try{$('vPreview').poster=cv.toDataURL('image/jpeg',.82)}catch(e){}
+    setStatus('<b>Video tayyar hai!</b> Neeche chalao, phir download karke TikTok ya Status par lagao.'+
+      (ext==='webm'?' (Is phone par video WebM bani hai, asal app me MP4 milegi.)':''));
+  };
+  state.recording=true;
+  $('btnVideo').disabled=true;$('btnVideo2').disabled=true;
+  $('videoBox').classList.remove('on');
+  $('vProg').classList.add('on');
+  var bar=$('vProg').firstElementChild;
+  var t0=performance.now(),DUR=10000;
+  rec.start(250);
+  function frame(now){
+    var el=now-t0,p=clamp01(el/DUR);
+    bar.style.width=(p*100)+'%';
+    $('btnVideo').textContent='🎬 Video ban rahi hai… '+Math.ceil((DUR-el)/1000)+' second';
+    var zoom=.82+.18*ease(clamp01(el/2200))+.05*clamp01((el-2200)/6800);
+    var priceP=clamp01((el-5200)/700);
+    var priceS=priceP<=0?0:(priceP<1?ease(priceP)*1.18-.18*ease(clamp01((el-5900)/500)):1);
+    render({zoom:zoom,
+      nameA:ease(clamp01((el-500)/900)),
+      priceS:Math.max(0,priceS),
+      shopA:el<8200?ease(clamp01((el-1200)/900)):1-ease(clamp01((el-8200)/500)),
+      ctaA:ease(clamp01((el-8600)/700)),
+      t:el});
+    if(el<DUR)requestAnimationFrame(frame);
+    else rec.stop();
+  }
+  requestAnimationFrame(frame);
+}
+$('btnVideo').addEventListener('click',makeVideo);
+$('btnVideo2').addEventListener('click',makeVideo);
+
+/* ---------------- start ---------------- */
+setDemo('mug');
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){render()});
+</script>
+</body>
+</html>
