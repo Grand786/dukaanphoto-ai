@@ -163,6 +163,7 @@ footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;paddi
   padding:10px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .actionbar-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
 @media(min-width:920px){ .actionbar{position:static;background:none;border:0;backdrop-filter:none;padding:0 0 18px} }
+header{background:#ffffff!important;color:#14201b!important}header h1,header p{color:#14201b!important}.steps span{background:#f2f5f3!important;color:#14201b!important;border-color:#dfe7e2!important}
 </style>
 </head>
 <body>
@@ -305,7 +306,7 @@ footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;paddi
 <div class="actionbar">
   <div class="actionbar-in">
     <button class="big-btn btn-coral" id="btnDownload" type="button">⬇ &nbsp;HD Photo Download</button>
-    <button class="big-btn btn-green" id="btnVideo2" type="button">🎬 &nbsp;10s Video</button>
+    <button class="big-btn btn-green" id="btnVideo2" style="display:none" type="button">🎬 &nbsp;10s Video</button>
   </div>
 </div>
 
