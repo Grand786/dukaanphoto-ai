@@ -274,7 +274,7 @@ footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;paddi
 
     <div class="card">
       <h2><span class="num">6</span> Poster template</h2>
-      <p class="hint">Sample poster jaisa: upar bada headline, qeemat ka sitara badge, feature badge, neeche dukaan ka naam. Sab tum khud likho ge.</p>
+      <p class="hint">Sample poster jaisa: upar bada headline, qeemat ka sitara badge, feature badge, neeche dukaan ka naam. Auto Mahol product pehchan kar style khud choose karega, tum badal bhi sakte ho. Dukaan ka naam ek dafa likho, save ho jayega.</p>
       <div style="height:12px"></div>
       <label class="fl" for="pHead">Bada headline</label>
       <input type="text" id="pHead" value="Super Fast Charger!" maxlength="34">
@@ -792,6 +792,24 @@ function removeBackground(tol){
   state.bgRemoved=true;
   return Math.round(removed/(W*H)*100);
 }
+function autoMahol(){
+  var t=($('pName').value+' '+$('pHead').value).toLowerCase();
+  var style='safed',why='aam product, safed saaf style';
+  if(/dawai|medicine|mybulen|tablet|syrup|pain|fever|bukhar|dard|pharmacy|vitamin/.test(t)){style='safed';why='dawai pehchani, safed pharmacy wala style'}
+  else if(/charger|handsfree|earbud|mobile|phone|usb|cable|speaker|watch|electronic|gaming|led|bulb/.test(t)){style='kaala';why='electronic pehchana, kaala sunehra premium style'}
+  else if(/bach|toy|khilona|game|puzzle|car|spinner|keychain|combs|kanghi|ainak|sunglass|kids/.test(t)){style='rang';why='bachon/rang wali cheez pehchani, rang biranga style'}
+  state.posterStyle=style;
+  Array.prototype.forEach.call($('posterTiles').children,function(x){x.classList.toggle('on',x.dataset.pstyle===style)});
+  return why;
+}
+function suggestHeadline(){
+  var t=($('pName').value).toLowerCase();
+  if(/dawai|medicine|mybulen|tablet|syrup|pain|fever/.test(t))return 'Dard Bukhar Ka Hal!';
+  if(/charger/.test(t))return 'Super Fast Charger!';
+  if(/handsfree|earbud/.test(t))return 'Bass Sound Handsfree!';
+  if(/ainak|sunglass/.test(t))return 'Style Wali Ainak!';
+  return $('pName').value.trim()||'Nayi Cheez Aa Gayi!';
+}
 var aiRemoveFn=null,aiBusy=false;
 function canvasBlob(c){return new Promise(function(res){c.toBlob(res,'image/png')})}
 function blobCanvas(blob){return new Promise(function(res,rej){
@@ -820,7 +838,8 @@ async function runRemoval(auto){
     var cut=await blobCanvas(out);
     state.product=cropTransparent(cut);
     state.bgRemoved=true;state.before=false;syncBefore();render();
-    setStatus('<b>Ho gaya!</b> AI ne background saaf kar diya, product pura rakha hai. Ab mahol aur size chuno. Pehle/baad upar se dekh sakte ho.');
+    var why=autoMahol();
+    setStatus('<b>Ho gaya!</b> AI ne background saaf kar diya, product pura rakha hai. Auto Mahol: '+why+'. Poster Banao dabao, style badalna ho to tile se badal lo.');
   }catch(err){
     state.product=cloneCanvas(state.original);state.bgRemoved=false;render();
     setStatus('<b>AI background saaf nahi kar saka.</b> Internet check karke dobara button dabao. Tumhari asal photo waisi ki waisi hai, kuch kata nahi.');
@@ -974,7 +993,7 @@ function tileGroup(id,attr,fn){
 }
 tileGroup('envTiles','env',function(v){state.env=v;render()});
 tileGroup('posterTiles','pstyle',function(v){state.posterStyle=v;if(state.poster)render()});
-$('btnPoster').addEventListener('click',function(){state.poster=!state.poster;this.textContent=state.poster?'🖼  Aam Photo Par Wapas':'🎨  Poster Banao';render();setStatus(state.poster?'<b>Poster tayyar hai.</b> Headline, qeemat aur feature badal kar dekho, phir HD photo download karo.':'Aam photo par wapas aa gaye.')});
+$('btnPoster').addEventListener('click',function(){state.poster=!state.poster;if(state.poster){autoMahol();if(!$('pHead').value.trim())$('pHead').value=suggestHeadline();}this.textContent=state.poster?'🖼  Aam Photo Par Wapas':'🎨  Poster Banao';render();setStatus(state.poster?'<b>Poster tayyar hai.</b> Headline, qeemat aur feature badal kar dekho, phir HD photo download karo.':'Aam photo par wapas aa gaye.')});
 tileGroup('sizeTiles','size',function(v){
   state.size=v;cv.width=SIZES[v][0];cv.height=SIZES[v][1];render();
   var msg={square:'<b>Square size:</b> WhatsApp aur Instagram ke liye best.',
@@ -1109,6 +1128,8 @@ $('btnVideo').addEventListener('click',makeVideo);
 $('btnVideo2').addEventListener('click',makeVideo);
 
 /* ---------------- start ---------------- */
+try{var savedShop=localStorage.getItem('dpShop');if(savedShop)$('pShop').value=savedShop;}catch(e){}
+$('pShop').addEventListener('input',function(){try{localStorage.setItem('dpShop',this.value)}catch(e){}});
 setDemo('mug');
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){render()});
 </script>
