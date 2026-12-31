@@ -228,7 +228,7 @@ footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;paddi
 
     <div class="card">
       <h2><span class="num">2</span> Background saaf karo</h2>
-      <p class="hint">Ek tap me peeche ki deewar aur cheezen hat jayengi. Saada (plain) background wali photo par sab se saaf result aata hai.</p>
+      <p class="hint">AI product ko pehchan kar peeche ki deewar aur cheezen hatayega, product pura rakhega. Pehli dafa AI phone me utrega, thoda time lagega, phir tez chalega.</p>
       <div style="height:12px"></div>
       <button class="big-btn btn-green" id="btnRemove" type="button">✨ &nbsp;Background Saaf Karo</button>
       <div class="range-lab"><span>Safai ki taqat</span><span id="tolVal">45</span></div>
@@ -302,8 +302,8 @@ footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;paddi
         <div class="demo">
           <h3>◐ Prototype ki had</h3>
           <ul>
-            <li>Background safai abhi simple technology se hai, saada background par best chalti hai</li>
-            <li>Asal app me phone ki AI (ML Kit) har photo ko perfect kaategi, baal aur bareek kinare bhi</li>
+            <li>Background safai asal AI se hai, pehli dafa AI phone me utarta hai is liye thoda time lagta hai</li>
+            <li>Asal app me yehi AI phone ke andar pehle se hoga, download ka wait nahi hoga</li>
             <li>Demo mug aur perfume drawing hain, asal photo tumhari apni hogi</li>
             <li>Premium AI mahol (asal jaisi jagah banana) monthly plan me aayega</li>
           </ul>
@@ -712,19 +712,40 @@ function removeBackground(tol){
   state.bgRemoved=true;
   return Math.round(removed/(W*H)*100);
 }
-function runRemoval(auto){
+var aiRemoveFn=null,aiBusy=false;
+function canvasBlob(c){return new Promise(function(res){c.toBlob(res,'image/png')})}
+function blobCanvas(blob){return new Promise(function(res,rej){
+  var url=URL.createObjectURL(blob),im=new Image();
+  im.onload=function(){var c=mkCanvas(im.naturalWidth,im.naturalHeight);
+    c.getContext('2d').drawImage(im,0,0);URL.revokeObjectURL(url);res(c)};
+  im.onerror=function(){URL.revokeObjectURL(url);rej(new Error('result image nahi khuli'))};
+  im.src=url;})}
+async function runRemoval(auto){
   if(state.isDemo){
     setStatus('<b>Demo product pehle se saaf hai.</b> Apni photo lagao, phir ye button us ka background saaf karega.');
     return;
   }
-  busy(true,'Background saaf ho raha hai…');
-  setTimeout(function(){
-    var pct=removeBackground(+$('tol').value);
-    busy(false);state.before=false;syncBefore();render();
-    if(pct<4)setStatus('<b>Background zyada nahi hata.</b> Safai ki taqat barha kar dobara try karo, ya saada background wali photo lo.');
-    else if(pct>92)setStatus('<b>Zyada safai ho gayi lagti hai.</b> Taqat kam karke dobara karo taake product na kate.');
-    else setStatus('<b>Ho gaya!</b> Background saaf ho gaya ('+pct+'% hissa hata). Ab mahol aur size chuno.');
-  },60);
+  if(aiBusy)return;aiBusy=true;
+  busy(true,'AI background saaf kar raha hai… pehli dafa thoda time lagega, AI phone me utar raha hai.');
+  try{
+    if(!aiRemoveFn){
+      var mod=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm');
+      aiRemoveFn=mod.removeBackground||mod.default&&mod.default.removeBackground||mod.default;
+      if(typeof aiRemoveFn!=='function')throw new Error('AI library nahi mili');
+    }
+    var blob=await canvasBlob(state.original);
+    var out=await aiRemoveFn(blob,{model:'small',
+      progress:function(key,current,total){
+        if(total>0)busy(true,'AI kaam kar raha hai… '+Math.round(current/total*100)+'%');}});
+    var cut=await blobCanvas(out);
+    state.product=cropTransparent(cut);
+    state.bgRemoved=true;state.before=false;syncBefore();render();
+    setStatus('<b>Ho gaya!</b> AI ne background saaf kar diya, product pura rakha hai. Ab mahol aur size chuno. Pehle/baad upar se dekh sakte ho.');
+  }catch(err){
+    state.product=cloneCanvas(state.original);state.bgRemoved=false;render();
+    setStatus('<b>AI background saaf nahi kar saka.</b> Internet check karke dobara button dabao. Tumhari asal photo waisi ki waisi hai, kuch kata nahi.');
+  }
+  busy(false);aiBusy=false;
 }
 
 /* ---------------- photo loading ---------------- */
@@ -858,12 +879,9 @@ $('btnUndo').addEventListener('click',function(){
     state.offX=0;state.offY=0;render();
     setStatus('Asal photo wapas aa gayi. Dobara saaf karne ke liye upar wala button dabao.');}
 });
-var tolTimer=null;
 $('tol').addEventListener('input',function(){
   $('tolVal').textContent=this.value;
-  if(state.isDemo||!state.bgRemoved)return;
-  clearTimeout(tolTimer);
-  tolTimer=setTimeout(function(){removeBackground(+$('tol').value);render()},220);
+  setStatus('<b>Ab AI khud product pehchanta hai,</b> taqat wala slider purana tareeqa tha. Background dobara saaf karna ho to upar wala button dabao.');
 });
 
 /* ---------------- choices ---------------- */
