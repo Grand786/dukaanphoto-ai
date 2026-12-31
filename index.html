@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>ShopPhoto AI — Prototype</title>
+<title>DukaanPhoto AI — Prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Nastaliq+Urdu:wght@600;700&display=swap" rel="stylesheet">
@@ -266,7 +266,7 @@ footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;paddi
       <input type="text" id="pName" value="Steel Mug — Hot and Cold" maxlength="42">
       <label class="fl" for="pPrice">Price</label>
       <input type="text" id="pPrice" value="Rs 1,499" maxlength="18">
-      <label class="fl" for="pShop">Shop ka naam</label>
+      <label class="fl" for="pShop">Shop name</label>
       <input type="text" id="pShop" value="Meri Shop" maxlength="34">
       <div style="height:14px"></div>
       <button class="big-btn btn-ghost" id="btnShare" type="button">💬 &nbsp;Share on WhatsApp</button>
@@ -279,7 +279,7 @@ footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;paddi
       <label class="fl" for="pHead">Big headline</label>
       <input type="text" id="pHead" dir="auto" value="درد بخار کا حل!" maxlength="34">
       <label class="fl" for="pFeat">Feature badges (comma separated, up to 4)</label>
-      <input type="text" id="pFeat" dir="auto" value="3.1A Fast, Mazboot Body, HD Quality" maxlength="70">
+      <input type="text" id="pFeat" dir="auto" value="3.1A Fast, Strong Body, HD Quality" maxlength="70">
       <div class="tiles" id="posterTiles" style="margin-top:12px">
         <button class="tile on" type="button" data-pstyle="rang">Colourful<small>Kids items</small></button>
         <button class="tile" type="button" data-pstyle="kaala">Black Gold<small>Charger · Handsfree</small></button>
@@ -330,7 +330,7 @@ footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;paddi
     </div>
   </section>
 </main>
-<footer>ShopPhoto AI — chhote seller ke liye, bare button, asaan zuban.<br>The product is never touched: same colour, same shape, only the surroundings are cleaned.</footer>
+<footer>DukaanPhoto AI — for small sellers, big buttons, easy words.<br>The product is never touched: same colour, same shape, only the surroundings are cleaned.</footer>
 </div>
 
 <div class="cam-overlay" id="camOverlay" hidden role="dialog" aria-modal="true" aria-label="Camera">
@@ -397,7 +397,7 @@ function drawMug(){
   g.font='700 30px "Plus Jakarta Sans",sans-serif';g.fillStyle='rgba(255,255,255,.85)';
   g.fillText('S T E E L   M U G',360,640);
   g.font='600 20px "Plus Jakarta Sans",sans-serif';g.fillStyle='rgba(255,255,255,.55)';
-  g.fillText('12h garam · 24h thanda',360,688);
+  g.fillText('12h hot · 24h cold',360,688);
   return c;
 }
 function drawPerfume(){
@@ -420,7 +420,7 @@ function drawPerfume(){
   g.font='700 27px "Plus Jakarta Sans",sans-serif';g.fillStyle='#a86a1c';
   g.fillText('P E R F U M E',360,622);
   g.font='600 24px "Plus Jakarta Sans",sans-serif';
-  g.fillText('100 ml · lambi khushbu',360,668);
+  g.fillText('100 ml · long lasting',360,668);
   return c;
 }
 
@@ -739,7 +739,7 @@ function render(anim){
   g.save();g.fillStyle=state.env==='eid'?'rgba(255,255,255,.55)':'rgba(16,35,28,.45)';
   g.font='700 '+Math.round(W*.020)+'px "Plus Jakarta Sans",sans-serif';
   g.textAlign='right';g.textBaseline='bottom';
-  g.fillText('ShopPhoto AI',W-16,state.poster?H*.905:H-12);g.restore();
+  g.fillText('DukaanPhoto AI',W-16,state.poster?H*.905:H-12);g.restore();
 }
 
 /* ---------------- background removal (real, on-device) ---------------- */
