@@ -243,20 +243,7 @@ footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;paddi
     </div>
 
     <div class="card">
-      <h2><span class="num">3</span> Choose Scene</h2>
-      <div class="tiles env" id="envTiles">
-        <button class="tile on" type="button" data-env="studio"><span class="sw sw-studio"></span>White Studio<small>For listings</small></button>
-        <button class="tile" type="button" data-env="dukaan"><span class="sw sw-dukaan"></span>Shop<small>Shelf scene</small></button>
-        <button class="tile" type="button" data-env="kitchen"><span class="sw sw-kitchen"></span>Kitchen<small>Home style</small></button>
-        <button class="tile" type="button" data-env="nature"><span class="sw sw-nature"></span>Nature<small>Outdoor</small></button>
-        <button class="tile" type="button" data-env="pharmacy"><span class="sw sw-studio"></span>Pharmacy<small>Medicine</small></button>
-        <button class="tile" type="button" data-env="premium"><span class="sw sw-eid"></span>Premium<small>Electronics</small></button>
-        <button class="tile" type="button" data-env="eid"><span class="sw sw-eid"></span>Eid Special<small>For sales</small></button>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2><span class="num">4</span> Choose Size</h2>
+      <h2><span class="num">3</span> Choose Size</h2>
       <div class="tiles" id="sizeTiles">
         <button class="tile on" type="button" data-size="square"><span class="shape shape-sq"></span>Square<small>WhatsApp · Instagram</small></button>
         <button class="tile" type="button" data-size="story"><span class="shape shape-tall"></span>Tall<small>TikTok · Reels · Status</small></button>
@@ -269,7 +256,7 @@ footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;paddi
     </div>
 
     <div class="card">
-      <h2><span class="num">5</span> Name and Price</h2>
+      <h2><span class="num">4</span> Name and Price</h2>
       <label class="fl" for="pName">Product name</label>
       <input type="text" id="pName" placeholder="e.g. Mybulen" maxlength="42">
       <label class="fl" for="pPrice">Price</label>
@@ -282,24 +269,7 @@ footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;paddi
       <button class="big-btn btn-ghost" id="btnShare" type="button">💬 &nbsp;Share on WhatsApp</button>
     </div>
 
-    <div class="card">
-      <h2><span class="num">6</span> Poster Template</h2>
-      <p class="hint">Like the sample posters: big headline on top, star price badge, feature badges, shop name at the bottom. Auto Scene recognises the product and picks the style, you can change it. Shop name is saved after you type it once.</p>
-      <div style="height:12px"></div>
-      <label class="fl" for="pHead">Big headline</label>
-      <input type="text" id="pHead" dir="auto" value="Pain and Fever Relief!" maxlength="34">
-      <label class="fl" for="pFeat">Feature badges (comma separated, up to 4)</label>
-      <input type="text" id="pFeat" dir="auto" value="3.1A Fast, Strong Body, HD Quality" maxlength="70">
-      <div class="tiles" id="posterTiles" style="margin-top:12px">
-        <button class="tile on" type="button" data-pstyle="rang">Colourful<small>Kids items</small></button>
-        <button class="tile" type="button" data-pstyle="kaala">Black Gold<small>Charger · Handsfree</small></button>
-        <button class="tile" type="button" data-pstyle="safed">Clean White<small>Every product</small></button>
-        <button class="tile" type="button" data-pstyle="premium">Premium Blue<small>TV · Remote</small></button>
-      </div>
-      <div style="height:12px"></div>
-      <button class="big-btn btn-coral" id="btnPoster" type="button">🎨 &nbsp;Make Poster</button>
-    </div>
-
+    <input type="hidden" id="pHead" value=""><input type="hidden" id="pFeat" value="">
     <div class="card" id="videoCard">
       <h2><span class="num">▶</span> 10 second video</h2>
       <p class="hint">A short video from your photo: product appears, price shines, shop name shows. Ready for TikTok and Status.</p>
@@ -321,7 +291,7 @@ footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;paddi
           <h3>✓ This all really works</h3>
           <ul>
             <li>Your photo, AI background removal</li>
-            <li>5 scenes, 3 sizes, price and name</li>
+            <li>AI scene, 3 sizes, price and name</li>
             <li>HD photo download and share</li>
             <li>10 second video, made and downloadable</li>
             <li>Everything runs on the phone, zero server cost</li>
@@ -885,8 +855,8 @@ async function runRemoval(auto){
     var why=autoMahol();
     var envMap={safed:'pharmacy',premium:'premium',kaala:'premium',rang:'studio'};
     state.env=envMap[state.posterStyle]||'studio';
-    Array.prototype.forEach.call($('envTiles').children,function(x){x.classList.toggle('on',x.dataset.env===state.env)});
-    setStatus('<b>Done!</b> AI removed the background and kept the product whole. Auto Scene: '+why+'. Your clean premium photo is ready. Add price or name only if you want, from section 5.');
+    
+    setStatus('<b>Done!</b> AI removed the background and kept the product whole. Auto Scene: '+why+'. Your clean premium photo is ready. Add price or name only if you want, from section 4.');
   }catch(err){
     state.product=cloneCanvas(state.original);state.bgRemoved=false;render();
     setStatus('<b>AI could not remove the background.</b> Check your internet and tap the button again. Your original photo is untouched.');
@@ -1038,10 +1008,9 @@ function tileGroup(id,attr,fn){
     fn(b.dataset[attr]);
   });
 }
-tileGroup('envTiles','env',function(v){state.env=v;render()});
+if($('envTiles'))tileGroup('envTiles','env',function(v){state.env=v;render()});
 $('btnText').addEventListener('click',function(){state.textOn=!state.textOn;this.textContent=state.textOn?'Hide Price / Name Text':'Add Price / Name Text';render()});
-tileGroup('posterTiles','pstyle',function(v){state.posterStyle=v;if(state.poster)render()});
-$('btnPoster').addEventListener('click',function(){state.poster=!state.poster;if(state.poster){autoMahol();if(!$('pHead').value.trim())$('pHead').value=suggestHeadline();}this.textContent=state.poster?'🖼  Back to Normal Photo':'🎨  Make Poster';render();setStatus(state.poster?'<b>Poster is ready.</b> Change the headline, price and features, then download the HD photo.':'Back to the normal photo.')});
+if($('posterTiles'))tileGroup('posterTiles','pstyle',function(v){state.posterStyle=v;if(state.poster)render()});
 tileGroup('sizeTiles','size',function(v){
   state.size=v;cv.width=SIZES[v][0];cv.height=SIZES[v][1];render();
   var msg={square:'<b>Square size:</b> best for WhatsApp and Instagram.',
