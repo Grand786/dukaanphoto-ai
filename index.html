@@ -8,7 +8,7 @@
 <title>DukaanPhoto AI — Prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Nastaliq+Urdu:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#eef4f0; --card:#ffffff; --ink:#10231c; --muted:#5a6d64; --line:#dce7df;
@@ -274,12 +274,12 @@ footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;paddi
 
     <div class="card">
       <h2><span class="num">6</span> Poster template</h2>
-      <p class="hint">Sample poster jaisa: upar bada headline, qeemat ka sitara badge, feature badge, neeche dukaan ka naam. Auto Mahol product pehchan kar style khud choose karega, tum badal bhi sakte ho. Dukaan ka naam ek dafa likho, save ho jayega.</p>
+      <p class="hint">Sample poster jaisa: upar bada headline, qeemat ka sitara badge, feature badge, neeche dukaan ka naam. Headline asal Urdu script me likho, dayen se bayen khoobsurat Urdu font me aayega. Auto Mahol product pehchan kar style khud choose karega, tum badal bhi sakte ho. Dukaan ka naam ek dafa likho, save ho jayega.</p>
       <div style="height:12px"></div>
       <label class="fl" for="pHead">Bada headline</label>
-      <input type="text" id="pHead" value="Super Fast Charger!" maxlength="34">
+      <input type="text" id="pHead" dir="auto" value="درد بخار کا حل!" maxlength="34">
       <label class="fl" for="pFeat">Feature badge (comma se alag, 4 tak)</label>
-      <input type="text" id="pFeat" value="3.1A Fast, Mazboot Body, HD Quality" maxlength="70">
+      <input type="text" id="pFeat" dir="auto" value="3.1A Fast, Mazboot Body, HD Quality" maxlength="70">
       <div class="tiles" id="posterTiles" style="margin-top:12px">
         <button class="tile on" type="button" data-pstyle="rang">Rang Biranga<small>Bachon ki cheez</small></button>
         <button class="tile" type="button" data-pstyle="kaala">Kaala Sunehra<small>Charger · Handsfree</small></button>
@@ -703,7 +703,9 @@ function render(anim){
     var head=$('pHead').value.trim();
     if(head){
       g.save();g.textAlign='center';g.textBaseline='middle';
-      var hfs=fitFont(g,head,W*.88,92,'800','Sora,sans-serif');
+      var urdu=/[\u0600-\u06FF]/.test(head);
+      var hfs=fitFont(g,head,W*.88,92,'700',urdu?'"Noto Nastaliq Urdu",serif':'Sora,sans-serif');
+      try{g.direction=urdu?'rtl':'ltr'}catch(e){}
       g.lineWidth=Math.max(6,hfs*.14);g.strokeStyle=state.posterStyle==='safed'?'#0f766e':'rgba(0,0,0,.55)';
       g.strokeText(head,W/2,H*.085);
       g.fillStyle=state.posterStyle==='kaala'?'#f6c453':'#ffffff';
@@ -810,11 +812,11 @@ function autoMahol(){
 }
 function suggestHeadline(){
   var t=($('pName').value).toLowerCase();
-  if(/dawai|medicine|mybulen|tablet|syrup|pain|fever/.test(t))return 'Dard Bukhar Ka Hal!';
-  if(/charger/.test(t))return 'Super Fast Charger!';
-  if(/handsfree|earbud/.test(t))return 'Bass Sound Handsfree!';
-  if(/ainak|sunglass/.test(t))return 'Style Wali Ainak!';
-  return $('pName').value.trim()||'Nayi Cheez Aa Gayi!';
+  if(/dawai|medicine|mybulen|tablet|syrup|pain|fever/.test(t))return 'درد بخار کا حل!';
+  if(/charger/.test(t))return 'سپر فاسٹ چارجر!';
+  if(/handsfree|earbud/.test(t))return 'باس ساؤنڈ ہینڈز فری!';
+  if(/ainak|sunglass/.test(t))return 'اسٹائل والی عینک!';
+  return $('pName').value.trim()||'نئی چیز آ گئی!';
 }
 var aiRemoveFn=null,aiBusy=false;
 function canvasBlob(c){return new Promise(function(res){c.toBlob(res,'image/png')})}
