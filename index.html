@@ -20,8 +20,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;
-  padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 92px)}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:#ffffff;color:#14201b}
 h1,h2,h3{font-family:Sora,"Plus Jakarta Sans",sans-serif;margin:0}
 button,input{font:inherit}
 button{cursor:pointer}
@@ -211,7 +210,7 @@ footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;paddi
   <section class="controls">
     <div class="card">
       <h2><span class="num">★</span> AI Scene</h2>
-      <p class="hint">No templates. The app recognises your product, decides where it will look beautiful, and AI builds that scene online. Medicine goes to a pharmacy, electronics to a premium blue scene. Then add price or name only if you want.</p>
+      <p class="hint">Give a photo. AI judges what the product is and builds the right scene around it, like a real premium photo. Medicine goes to a pharmacy, electronics to a premium blue scene.</p>
       <p class="hint" id="creditLine"><b>2 free AI photos today.</b> After that, watch a short video for 1 more, or take the monthly plan for many more in best quality.</p>
     </div>
 
@@ -226,8 +225,8 @@ footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;paddi
       <input type="file" id="fileCamera" accept="image/*" capture="environment" hidden>
       <input type="file" id="fileGallery" accept="image/*" hidden>
       <div class="btn-row">
-        <button class="big-btn btn-ghost" id="demoMug" type="button">Demo: Steel Mug</button>
-        <button class="big-btn btn-ghost" id="demoPerfume" type="button">Demo: Perfume</button>
+        <button class="big-btn btn-ghost" id="demoMug" style="display:none" type="button">Demo: Steel Mug</button>
+        <button class="big-btn btn-ghost" id="demoPerfume" style="display:none" type="button">Demo: Perfume</button>
       </div>
     </div>
 
@@ -246,7 +245,7 @@ footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;paddi
     </div>
 
     <input type="hidden" id="pHead" value=""><input type="hidden" id="pFeat" value="">
-    <div class="card" id="videoCard">
+    <div class="card" id="videoCard" style="display:none">
       <h2><span class="num">▶</span> 10 second video</h2>
       <p class="hint">A short video from your photo: product appears, price shines, shop name shows. Ready for TikTok and Status.</p>
       <div style="height:12px"></div>
@@ -259,8 +258,7 @@ footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;paddi
       </div>
     </div>
 
-    <div class="card">
-      <h2>Honest note: what is real, what is demo</h2>
+    <div class="card" style="display:none"><h2>Honest note: what is real, what is demo</h2>
       <div style="height:12px"></div>
       <div class="honest">
         <div class="real">
