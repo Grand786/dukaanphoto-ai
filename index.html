@@ -841,7 +841,9 @@ async function runRemoval(auto){
   busy(true,'AI is removing the background… first time takes a little longer while the AI downloads.');
   try{
     if(!aiRemoveFn){
-      var mod=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm');
+      var mod;
+      try{mod=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm');}
+      catch(e1){mod=await import('https://esm.sh/@imgly/background-removal@1.7.0');}
       aiRemoveFn=mod.removeBackground||mod.default&&mod.default.removeBackground||mod.default;
       if(typeof aiRemoveFn!=='function')throw new Error('AI library nahi mili');
     }
@@ -859,7 +861,7 @@ async function runRemoval(auto){
     setStatus('<b>Done!</b> AI removed the background and kept the product whole. Auto Scene: '+why+'. Your clean premium photo is ready. Add price or name only if you want, from section 4.');
   }catch(err){
     state.product=cloneCanvas(state.original);state.bgRemoved=false;render();
-    setStatus('<b>AI could not remove the background.</b> Check your internet and tap the button again. Your original photo is untouched.');
+    setStatus('<b>AI could not remove the background.</b> Check your internet and tap the button again. Your original photo is untouched. <small>('+String(err&&err.message||err).slice(0,120)+')</small>');
   }
   busy(false);aiBusy=false;
 }
