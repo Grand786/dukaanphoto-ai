@@ -181,8 +181,8 @@ footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;paddi
       <div class="proto">PROTOTYPE</div>
     </div>
     <div class="steps" aria-hidden="true">
-      <span><b>1</b> Photo</span><span><b>2</b> Remove Background</span><span><b>3</b> Scene</span>
-      <span><b>4</b> Size</span><span><b>5</b> Price + Download</span>
+      <span><b>1</b> Photo</span><span><b>2</b> AI Scene</span>
+      <span><b>3</b> Size</span><span><b>4</b> Price + Download</span>
     </div>
   </div>
 </header>
@@ -870,7 +870,7 @@ function setDemo(kind){
   state.product=c;state.original=c;state.isDemo=true;state.bgRemoved=true;
   state.offX=0;state.offY=0;state.before=false;syncBefore();
   if(kind==='perfume'){$('pName').value='Noor Perfume — 100ml';$('pPrice').value='Rs 2,999';}
-  else{$('pName').value='Steel Mug — Hot and Cold';$('pPrice').value='Rs 1,499';}
+  else{$('pName').value='';$('pPrice').value='';}
   setStatus('<b>Demo '+(kind==='perfume'?'perfume':'mug')+' is ready.</b> Change the scene and size, make a video, or add your own photo.');
   render();
 }
